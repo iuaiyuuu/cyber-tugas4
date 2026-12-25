@@ -1,0 +1,859 @@
+{
+ "dilatih": "2026-12-24T10:43:46+00:00",
+ "jumlah": {
+  "latih": {
+   "brute_ssh": 818,
+   "brute_web": 782,
+   "normal": 2680,
+   "port_scan": 860
+  },
+  "uji": {
+   "brute_ssh": 1069,
+   "brute_web": 1023,
+   "normal": 3146,
+   "port_scan": 1127
+  }
+ },
+ "validasi_silang": {
+  "regresi_logistik": {
+   "roc_auc": 0.8562750273025118,
+   "pr_auc": 0.8829731837704891,
+   "ambang_0.5": {
+    "presisi": 0.6628251564043464,
+    "recall": 0.8182926829268292,
+    "f1": 0.7323994906312534,
+    "alarm_salah": 0.382089552238806
+   },
+   "ambang_0.9": {
+    "presisi": 0.8821117375704767,
+    "recall": 0.6995934959349593,
+    "f1": 0.7803219224665608,
+    "alarm_salah": 0.08582089552238806
+   }
+  },
+  "pohon_keputusan": {
+   "roc_auc": 0.8652498938235651,
+   "pr_auc": 0.8530959184664046,
+   "ambang_0.5": {
+    "presisi": 0.9053794428434198,
+    "recall": 0.766260162601626,
+    "f1": 0.8300308234258036,
+    "alarm_salah": 0.07350746268656716
+   },
+   "ambang_0.9": {
+    "presisi": 0.9523565573770492,
+    "recall": 0.7556910569105691,
+    "f1": 0.842701722574796,
+    "alarm_salah": 0.03470149253731343
+   }
+  },
+  "random_forest": {
+   "roc_auc": 0.9239547688387332,
+   "pr_auc": 0.9479624458016993,
+   "ambang_0.5": {
+    "presisi": 0.948582412301778,
+    "recall": 0.802439024390244,
+    "f1": 0.8694120237833076,
+    "alarm_salah": 0.03992537313432836
+   },
+   "ambang_0.9": {
+    "presisi": 1.0,
+    "recall": 0.5764227642276423,
+    "f1": 0.7313047962867457,
+    "alarm_salah": 0.0
+   }
+  }
+ },
+ "uji": {
+  "regresi_logistik": {
+   "roc_auc": 0.8104104937960738,
+   "pr_auc": 0.8701175826668842,
+   "ambang_0.5": {
+    "presisi": 0.6640966332562324,
+    "recall": 0.8027337682510096,
+    "f1": 0.7268635724331927,
+    "alarm_salah": 0.4154481881754609
+   },
+   "ambang_0.9": {
+    "presisi": 0.9715808170515098,
+    "recall": 0.5097856477166822,
+    "f1": 0.6687041564792175,
+    "alarm_salah": 0.015257469802924348
+   }
+  },
+  "pohon_keputusan": {
+   "roc_auc": 0.7957684595615631,
+   "pr_auc": 0.7643753054593743,
+   "ambang_0.5": {
+    "presisi": 0.8411592076302274,
+    "recall": 0.7123330226778503,
+    "f1": 0.7714045416316232,
+    "alarm_salah": 0.13763509218054673
+   },
+   "ambang_0.9": {
+    "presisi": 0.86651144741948,
+    "recall": 0.6936936936936937,
+    "f1": 0.7705314009661836,
+    "alarm_salah": 0.10934520025429116
+   }
+  },
+  "random_forest": {
+   "roc_auc": 0.848806267301565,
+   "pr_auc": 0.8851711797312696,
+   "ambang_0.5": {
+    "presisi": 0.8498009410061528,
+    "recall": 0.7294190742466604,
+    "f1": 0.7850217318622534,
+    "alarm_salah": 0.1319135410044501
+   },
+   "ambang_0.9": {
+    "presisi": 0.937037037037037,
+    "recall": 0.6287666977322149,
+    "f1": 0.7525562372188139,
+    "alarm_salah": 0.04322949777495232
+   }
+  }
+ },
+ "dengan_semua_fitur": {
+  "roc_auc": 0.9615328330061874,
+  "pr_auc": 0.9645644998643578,
+  "ambang_0.5": {
+   "presisi": 0.9,
+   "recall": 0.9142590866728798,
+   "f1": 0.9070735090152566,
+   "alarm_salah": 0.10394151303242212
+  },
+  "ambang_0.9": {
+   "presisi": 0.9520394441954281,
+   "recall": 0.6598322460391426,
+   "f1": 0.7794495412844037,
+   "alarm_salah": 0.03401144310235219
+  }
+ },
+ "peran_disembunyikan": {
+  "backup_ssh": {
+   "0.5": 1.0,
+   "0.9": 0.0
+  },
+  "krs": {
+   "0.5": 0.7759197324414716,
+   "0.9": 0.20735785953177258
+  },
+  "pemantau": {
+   "0.5": 0.7817371937639198,
+   "0.9": 0.30734966592427615
+  },
+  "rumah": {
+   "0.5": 0.44873949579831934,
+   "0.9": 0.08739495798319327
+  },
+  "staf": {
+   "0.5": 0.46756152125279643,
+   "0.9": 0.0
+  },
+  "wifi": {
+   "0.5": 0.6247240618101545,
+   "0.9": 0.0
+  }
+ },
+ "beda_onnx_maks": 8.918442659933135e-07,
+ "alarm_salah_per_peran": {
+  "aplikasi_hp": {
+   "0.5": 0.34811529933481156,
+   "0.9": 0.2860310421286031
+  },
+  "backup_ssh": {
+   "0.5": 0.05357142857142857,
+   "0.9": 0.0
+  },
+  "krs": {
+   "0.5": 0.08361204013377926,
+   "0.9": 0.020066889632107024
+  },
+  "pemantau": {
+   "0.5": 0.36080178173719374,
+   "0.9": 0.0022271714922048997
+  },
+  "rumah": {
+   "0.5": 0.0453781512605042,
+   "0.9": 0.0
+  },
+  "staf": {
+   "0.5": 0.035794183445190156,
+   "0.9": 0.0
+  },
+  "wifi": {
+   "0.5": 0.004415011037527594,
+   "0.9": 0.0
+  },
+  "wifi_disusupi": {
+   "0.5": 0.5,
+   "0.9": 0.0
+  }
+ },
+ "recall_per_serangan": {
+  "brute_ssh cepat": {
+   "n": 125,
+   "0.5": 0.992,
+   "0.9": 0.96
+  },
+  "brute_ssh lambat": {
+   "n": 551,
+   "0.5": 0.8021778584392014,
+   "0.9": 0.6860254083484574
+  },
+  "brute_ssh lebih_lambat": {
+   "n": 254,
+   "0.5": 0.047244094488188976,
+   "0.9": 0.0
+  },
+  "brute_ssh dari_wifi": {
+   "n": 139,
+   "0.5": 0.9928057553956835,
+   "0.9": 0.28776978417266186
+  },
+  "brute_web cepat": {
+   "n": 150,
+   "0.5": 1.0,
+   "0.9": 0.82
+  },
+  "brute_web lambat": {
+   "n": 559,
+   "0.5": 0.5420393559928444,
+   "0.9": 0.4186046511627907
+  },
+  "brute_web lebih_lambat": {
+   "n": 271,
+   "0.5": 0.04059040590405904,
+   "0.9": 0.0
+  },
+  "brute_web dari_wifi": {
+   "n": 43,
+   "0.5": 0.9767441860465116,
+   "0.9": 0.2558139534883721
+  },
+  "port_scan cepat": {
+   "n": 126,
+   "0.5": 1.0,
+   "0.9": 1.0
+  },
+  "port_scan lambat": {
+   "n": 580,
+   "0.5": 1.0,
+   "0.9": 1.0
+  },
+  "port_scan lebih_lambat": {
+   "n": 276,
+   "0.5": 1.0,
+   "0.9": 0.9855072463768116
+  },
+  "port_scan dari_wifi": {
+   "n": 145,
+   "0.5": 0.993103448275862,
+   "0.9": 0.9655172413793104
+  }
+ },
+ "per_sesi": [
+  {
+   "ip": "172.30.0.180",
+   "peran": "rumah",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.181",
+   "peran": "rumah",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.182",
+   "peran": "rumah",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.183",
+   "peran": "rumah",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.184",
+   "peran": "wifi",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": true,
+   "ai_0.5": false,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.185",
+   "peran": "staf",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.186",
+   "peran": "wifi",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.187",
+   "peran": "staf",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.188",
+   "peran": "wifi",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.189",
+   "peran": "staf",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.190",
+   "peran": "aplikasi_hp",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.191",
+   "peran": "aplikasi_hp",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.192",
+   "peran": "aplikasi_hp",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.193",
+   "peran": "krs",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.194",
+   "peran": "backup_ssh",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.195",
+   "peran": "pemantau",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.196",
+   "peran": "krs",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.197",
+   "peran": "backup_ssh",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.198",
+   "peran": "pemantau",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.199",
+   "peran": "backup_ssh",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.200",
+   "peran": "pemantau",
+   "jenis": "normal",
+   "laju": "",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": null,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.201",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 5.3,
+   "detik_0.9": 5.3
+  },
+  {
+   "ip": "172.30.0.202",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 2.8,
+   "detik_0.9": 2.8
+  },
+  {
+   "ip": "172.30.0.203",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 4.0,
+   "detik_0.9": 4.0
+  },
+  {
+   "ip": "172.30.0.204",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 10.6,
+   "detik_0.9": 10.6
+  },
+  {
+   "ip": "172.30.0.205",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 40.0,
+   "detik_0.9": 40.0
+  },
+  {
+   "ip": "172.30.0.206",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 34.3,
+   "detik_0.9": 34.3
+  },
+  {
+   "ip": "172.30.0.207",
+   "peran": "penyerang",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 33.7,
+   "detik_0.9": 33.7
+  },
+  {
+   "ip": "172.30.0.208",
+   "peran": "penyerang_ekstra",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 63.2,
+   "detik_0.9": 63.2
+  },
+  {
+   "ip": "172.30.0.209",
+   "peran": "penyerang_ekstra",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 62.6,
+   "detik_0.9": 62.6
+  },
+  {
+   "ip": "172.30.0.210",
+   "peran": "wifi_disusupi",
+   "jenis": "port_scan",
+   "laju": "lambat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 27.0,
+   "detik_0.9": 52.0
+  },
+  {
+   "ip": "172.30.0.211",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 4.4,
+   "detik_0.9": 14.4
+  },
+  {
+   "ip": "172.30.0.212",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 7.0,
+   "detik_0.9": 22.0
+  },
+  {
+   "ip": "172.30.0.213",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 8.4,
+   "detik_0.9": 18.4
+  },
+  {
+   "ip": "172.30.0.214",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 19.8,
+   "detik_0.9": 79.8
+  },
+  {
+   "ip": "172.30.0.215",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 4.2,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.216",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 3.5,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.217",
+   "peran": "penyerang",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 8.0,
+   "detik_0.9": 23.0
+  },
+  {
+   "ip": "172.30.0.218",
+   "peran": "penyerang_ekstra",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 7.4,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.219",
+   "peran": "penyerang_ekstra",
+   "jenis": "brute_web",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 6.9,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.220",
+   "peran": "wifi_disusupi",
+   "jenis": "brute_web",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 2.4,
+   "detik_0.9": 27.4
+  },
+  {
+   "ip": "172.30.0.221",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 5.7,
+   "detik_0.9": 5.7
+  },
+  {
+   "ip": "172.30.0.222",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 3.8,
+   "detik_0.9": 8.8
+  },
+  {
+   "ip": "172.30.0.223",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "cepat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 5.0,
+   "detik_0.9": 5.0
+  },
+  {
+   "ip": "172.30.0.224",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 13.3,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.225",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 12.7,
+   "detik_0.9": 52.7
+  },
+  {
+   "ip": "172.30.0.226",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 12.0,
+   "detik_0.9": 37.0
+  },
+  {
+   "ip": "172.30.0.227",
+   "peran": "penyerang",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 6.5,
+   "detik_0.9": 31.5
+  },
+  {
+   "ip": "172.30.0.228",
+   "peran": "penyerang_ekstra",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 10.9,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.229",
+   "peran": "penyerang_ekstra",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": false,
+   "ai_0.5": true,
+   "ai_0.9": false,
+   "detik_0.5": 5.2,
+   "detik_0.9": null
+  },
+  {
+   "ip": "172.30.0.230",
+   "peran": "wifi_disusupi",
+   "jenis": "brute_ssh",
+   "laju": "lambat",
+   "suricata": true,
+   "ai_0.5": true,
+   "ai_0.9": true,
+   "detik_0.5": 4.6,
+   "detik_0.9": 34.6
+  }
+ ],
+ "ringkas_sesi": {
+  "serangan cepat": {
+   "jumlah": 10,
+   "suricata": 10,
+   "ai_0.5": 10,
+   "ai_0.9": 10
+  },
+  "serangan lambat": {
+   "jumlah": 20,
+   "suricata": 2,
+   "ai_0.5": 20,
+   "ai_0.9": 13
+  },
+  "normal": {
+   "jumlah": 21,
+   "suricata": 5,
+   "ai_0.5": 20,
+   "ai_0.9": 3
+  }
+ },
+ "fitur_terpenting": {
+  "variasi_jeda_600s": 0.11687388712883899,
+  "rerata_jeda_600s": 0.11095491374687931,
+  "rasio_port_unik_60s": 0.046042586799257136,
+  "rasio_tanpa_data_60s": 0.03745532367004354,
+  "rerata_jeda_60s": 0.03587516335928449,
+  "rasio_reset_600s": 0.035468435502638826,
+  "rasio_reset_60s": 0.02680688979026024,
+  "rasio_tanpa_data_600s": 0.025587094811796066
+ },
+ "latensi_ms": {
+  "onnx": {
+   "p50": 0.08405549988310668,
+   "p95": 0.14882405012031086
+  },
+  "onnx_dan_shap": {
+   "p50": 4.08960249978918,
+   "p95": 4.550751000579112
+  }
+ }
+}

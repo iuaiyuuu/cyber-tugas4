@@ -1,0 +1,1898 @@
+{
+ "Suricata, blokir langsung": {
+  "normal": 21,
+  "normal_diblokir": 5,
+  "normal_bersama_diblokir": 5,
+  "normal_ke_analis": 0,
+  "wifi_disusupi": 3,
+  "wifi_disusupi_diblokir": 3,
+  "penyerang": 27,
+  "penyerang_diblokir": 9,
+  "penyerang_ke_analis": 0,
+  "penyerang_lolos": 18,
+  "median_detik_blokir": 0.2,
+  "rincian": [
+   {
+    "ip": "172.30.0.180",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.181",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.182",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.183",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.184",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.185",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.186",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 4,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.187",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.188",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 4,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.189",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.190",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.191",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.192",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.193",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.194",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.195",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.196",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.197",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.198",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.199",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.200",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.201",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.202",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.203",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.204",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.205",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.206",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.207",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.208",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.209",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.210",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 3,
+    "detik_blokir": 19.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.211",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.212",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.213",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.5,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.214",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.215",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.216",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.217",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.218",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.219",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.220",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 4,
+    "detik_blokir": 0.1,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.221",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.1,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.222",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.1,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.223",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 0.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.224",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.225",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.226",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.227",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.228",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.229",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.230",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 3,
+    "detik_blokir": 18.4,
+    "tanya": false
+   }
+  ]
+ },
+ "AI >= 0.5, blokir langsung": {
+  "normal": 21,
+  "normal_diblokir": 20,
+  "normal_bersama_diblokir": 4,
+  "normal_ke_analis": 0,
+  "wifi_disusupi": 3,
+  "wifi_disusupi_diblokir": 3,
+  "penyerang": 27,
+  "penyerang_diblokir": 27,
+  "penyerang_ke_analis": 0,
+  "penyerang_lolos": 0,
+  "median_detik_blokir": 7.4,
+  "rincian": [
+   {
+    "ip": "172.30.0.180",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.181",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.182",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.183",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.184",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.185",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.186",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.187",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.188",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.189",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.190",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 5,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.191",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.192",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.193",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.194",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.195",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 5,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.196",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.197",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.198",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.199",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.200",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.201",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.202",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 2.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.203",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 4.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.204",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 5,
+    "detik_blokir": 10.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.205",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 40.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.206",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 34.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.207",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 33.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.208",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 63.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.209",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 62.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.210",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 5,
+    "detik_blokir": 27.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.211",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 4.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.212",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 7.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.213",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 8.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.214",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 19.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.215",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 4.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.216",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 3.5,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.217",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 8.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.218",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": 7.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.219",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": 6.9,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.220",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": 2.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.221",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.222",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 3.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.223",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.224",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 13.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.225",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 12.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.226",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 12.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.227",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 6.5,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.228",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": 10.9,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.229",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": 5.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.230",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 4,
+    "detik_blokir": 4.6,
+    "tanya": false
+   }
+  ]
+ },
+ "AI >= 0.9, blokir langsung": {
+  "normal": 21,
+  "normal_diblokir": 3,
+  "normal_bersama_diblokir": 1,
+  "normal_ke_analis": 0,
+  "wifi_disusupi": 3,
+  "wifi_disusupi_diblokir": 3,
+  "penyerang": 27,
+  "penyerang_diblokir": 20,
+  "penyerang_ke_analis": 0,
+  "penyerang_lolos": 7,
+  "median_detik_blokir": 22.5,
+  "rincian": [
+   {
+    "ip": "172.30.0.180",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.181",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.182",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.183",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.184",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.185",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.186",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.187",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.188",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.189",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.190",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.191",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.192",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.193",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.194",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.195",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.196",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.197",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.198",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.199",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.200",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.201",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.202",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 2.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.203",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 4.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.204",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 5,
+    "detik_blokir": 10.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.205",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 40.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.206",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 34.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.207",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 33.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.208",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 63.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.209",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 62.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.210",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 4,
+    "detik_blokir": 52.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.211",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 14.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.212",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 22.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.213",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 18.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.214",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 79.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.215",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.216",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.217",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 23.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.218",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.219",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.220",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 2,
+    "detik_blokir": 27.4,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.221",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.222",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 8.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.223",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.224",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.225",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 52.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.226",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 37.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.227",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 31.5,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.228",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.229",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.230",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 3,
+    "detik_blokir": 34.6,
+    "tanya": false
+   }
+  ]
+ },
+ "Bertahap (sistem kita)": {
+  "normal": 21,
+  "normal_diblokir": 2,
+  "normal_bersama_diblokir": 0,
+  "normal_ke_analis": 18,
+  "wifi_disusupi": 3,
+  "wifi_disusupi_diblokir": 0,
+  "penyerang": 27,
+  "penyerang_diblokir": 20,
+  "penyerang_ke_analis": 7,
+  "penyerang_lolos": 0,
+  "median_detik_blokir": 22.5,
+  "rincian": [
+   {
+    "ip": "172.30.0.180",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.181",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.182",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.183",
+    "peran": "rumah",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.184",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.185",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.186",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.187",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.188",
+    "peran": "wifi",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.189",
+    "peran": "staf",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.190",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.191",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.192",
+    "peran": "aplikasi_hp",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.193",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.194",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.195",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 1,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.196",
+    "peran": "krs",
+    "serangan": false,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.197",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.198",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.199",
+    "peran": "backup_ssh",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.200",
+    "peran": "pemantau",
+    "serangan": false,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.201",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.202",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 2.8,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.203",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 4.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.204",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 5,
+    "detik_blokir": 10.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.205",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 40.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.206",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 34.3,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.207",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 33.7,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.208",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 63.2,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.209",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 62.6,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.210",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.211",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 14.4,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.212",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 22.0,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.213",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 3,
+    "detik_blokir": 18.4,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.214",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 79.8,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.215",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.216",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.217",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 23.0,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.218",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.219",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.220",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.221",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.7,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.222",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 8.8,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.223",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 2,
+    "detik_blokir": 5.0,
+    "tanya": false
+   },
+   {
+    "ip": "172.30.0.224",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.225",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 52.7,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.226",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 37.0,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.227",
+    "peran": "penyerang",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 4,
+    "detik_blokir": 31.5,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.228",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.229",
+    "peran": "penyerang_ekstra",
+    "serangan": true,
+    "bersama": false,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   },
+   {
+    "ip": "172.30.0.230",
+    "peran": "wifi_disusupi",
+    "serangan": true,
+    "bersama": true,
+    "blokir": 0,
+    "detik_blokir": null,
+    "tanya": true
+   }
+  ]
+ }
+}

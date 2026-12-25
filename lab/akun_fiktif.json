@@ -1,0 +1,8 @@
+{
+  "_catatan": "Semua akun fiktif dan hanya dipakai di lab Docker ini.",
+  "portal": {
+    "mhs001": "uji-mhs001", "mhs002": "uji-mhs002", "mhs003": "uji-mhs003", "mhs004": "uji-mhs004",
+    "mhs005": "uji-mhs005", "mhs006": "uji-mhs006", "mhs007": "uji-mhs007", "mhs008": "uji-mhs008"
+  },
+  "ssh": { "staf_it": "uji-staf-it" }
+}

@@ -1,0 +1,10 @@
+Satuan: sesi. Normal 21 (5 di antaranya IP bersama), Wi-Fi disusupi 3, penyerang 27
+
+                                     NORMAL            WI-FI                PENYERANG             
+cara                         diblokir bersama analis    diblokir   diblokir  analis  lolos   detik
+Suricata, blokir langsung           5       5      0           3          9       0     18     0.2
+AI >= 0.5, blokir langsung         20       4      0           3         27       0      0     7.4
+AI >= 0.9, blokir langsung          3       1      0           3         20       0      7    22.5
+Bertahap (sistem kita)              2       0     18           0         20       7      0    22.5
+
+analis = hanya sampai ke antrean analis, belum diblokir. detik = median dari awal serangan sampai blokir.

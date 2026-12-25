@@ -1,0 +1,10 @@
+{
+  "jaringan": "172.30.0.0/24",
+  "durasi_blokir_detik": 120,
+  "daftar_putih": ["172.30.0.1", "172.30.0.10"],
+  "ip_bersama": ["172.30.0.50"],
+  "maks_blokir_otomatis": 5,
+  "jendela_batas_detik": 600,
+  "jeda_setelah_ditolak_detik": 300,
+  "masa_tenang_detik": 60
+}

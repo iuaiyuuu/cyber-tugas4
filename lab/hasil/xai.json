@@ -1,0 +1,370 @@
+{
+ "dasar": 0.7499999999999999,
+ "jumlah_jendela": 6365,
+ "global": [
+  [
+   "variasi jeda (10 menit)",
+   0.1164369726876384
+  ],
+  [
+   "rata-rata jeda (10 menit)",
+   0.10894049803351637
+  ],
+  [
+   "rasio port berbeda (1 menit)",
+   0.0429417923990329
+  ],
+  [
+   "koneksi tanpa isi (1 menit)",
+   0.03848453774543061
+  ],
+  [
+   "rata-rata jeda (1 menit)",
+   0.03697927517330938
+  ],
+  [
+   "koneksi ditolak (10 menit)",
+   0.03628383512300535
+  ],
+  [
+   "koneksi ditolak (1 menit)",
+   0.02759881136561459
+  ],
+  [
+   "koneksi tanpa isi (10 menit)",
+   0.02635920318375256
+  ],
+  [
+   "jumlah koneksi (1 menit)",
+   0.02344235262131017
+  ],
+  [
+   "porsi koneksi web (1 menit)",
+   0.023317486694970215
+  ],
+  [
+   "rasio port berbeda (10 menit)",
+   0.021852847779533693
+  ],
+  [
+   "variasi jeda (1 menit)",
+   0.02169358241463559
+  ],
+  [
+   "porsi koneksi web (10 menit)",
+   0.020799258726620366
+  ],
+  [
+   "jumlah koneksi (10 menit)",
+   0.017972242917714234
+  ],
+  [
+   "porsi koneksi SSH (1 menit)",
+   0.017634301446759003
+  ],
+  [
+   "porsi koneksi SSH (10 menit)",
+   0.015889506556436665
+  ],
+  [
+   "jumlah port berbeda (1 menit)",
+   0.01559317256445367
+  ],
+  [
+   "jumlah port berbeda (10 menit)",
+   0.008455370955783878
+  ]
+ ],
+ "kelompok": {
+  "port_scan, tertangkap": {
+   "n": 1126,
+   "skor": 0.9813306331634521,
+   "pengaruh": [
+    [
+     "koneksi tanpa isi (1 menit)",
+     0.08,
+     1.0
+    ],
+    [
+     "koneksi ditolak (10 menit)",
+     0.077,
+     1.0
+    ],
+    [
+     "koneksi ditolak (1 menit)",
+     0.058,
+     1.0
+    ],
+    [
+     "koneksi tanpa isi (10 menit)",
+     0.054,
+     1.0
+    ],
+    [
+     "rasio port berbeda (1 menit)",
+     -0.038,
+     1.0
+    ]
+   ]
+  },
+  "brute_ssh, tertangkap": {
+   "n": 716,
+   "skor": 0.923300564289093,
+   "pengaruh": [
+    [
+     "rata-rata jeda (10 menit)",
+     0.044,
+     5.501
+    ],
+    [
+     "porsi koneksi web (1 menit)",
+     0.042,
+     0.0
+    ],
+    [
+     "porsi koneksi SSH (1 menit)",
+     0.036,
+     1.0
+    ],
+    [
+     "porsi koneksi web (10 menit)",
+     0.026,
+     0.0
+    ],
+    [
+     "rasio port berbeda (1 menit)",
+     0.022,
+     0.091
+    ]
+   ]
+  },
+  "brute_web, tertangkap": {
+   "n": 506,
+   "skor": 0.8995358943939209,
+   "pengaruh": [
+    [
+     "rata-rata jeda (10 menit)",
+     0.08,
+     3.834
+    ],
+    [
+     "variasi jeda (10 menit)",
+     0.048,
+     0.232
+    ],
+    [
+     "rata-rata jeda (1 menit)",
+     0.042,
+     3.727
+    ],
+    [
+     "rasio port berbeda (1 menit)",
+     0.024,
+     0.067
+    ],
+    [
+     "rasio port berbeda (10 menit)",
+     0.018,
+     0.008
+    ]
+   ]
+  },
+  "brute, lolos": {
+   "n": 870,
+   "skor": 0.1410132795572281,
+   "pengaruh": [
+    [
+     "rata-rata jeda (10 menit)",
+     -0.188,
+     21.155
+    ],
+    [
+     "rata-rata jeda (1 menit)",
+     -0.058,
+     17.324
+    ],
+    [
+     "rasio port berbeda (1 menit)",
+     -0.051,
+     0.333
+    ],
+    [
+     "variasi jeda (10 menit)",
+     -0.05,
+     0.31
+    ],
+    [
+     "jumlah koneksi (1 menit)",
+     -0.036,
+     3.0
+    ]
+   ]
+  },
+  "aplikasi HP, salah alarm": {
+   "n": 157,
+   "skor": 0.9169686436653137,
+   "pengaruh": [
+    [
+     "variasi jeda (10 menit)",
+     0.152,
+     0.213
+    ],
+    [
+     "variasi jeda (1 menit)",
+     0.033,
+     0.152
+    ],
+    [
+     "porsi koneksi web (10 menit)",
+     0.019,
+     1.0
+    ],
+    [
+     "koneksi tanpa isi (1 menit)",
+     -0.017,
+     0.0
+    ],
+    [
+     "koneksi ditolak (10 menit)",
+     -0.016,
+     0.0
+    ]
+   ]
+  },
+  "normal, benar": {
+   "n": 2731,
+   "skor": 0.09836772829294205,
+   "pengaruh": [
+    [
+     "variasi jeda (10 menit)",
+     -0.138,
+     0.667
+    ],
+    [
+     "rata-rata jeda (10 menit)",
+     -0.128,
+     13.385
+    ],
+    [
+     "rasio port berbeda (1 menit)",
+     -0.044,
+     0.25
+    ],
+    [
+     "rata-rata jeda (1 menit)",
+     -0.041,
+     10.751
+    ],
+    [
+     "koneksi tanpa isi (1 menit)",
+     -0.036,
+     0.0
+    ]
+   ]
+  }
+ },
+ "contoh": {
+  "skor": 0.8368315100669861,
+  "pengaruh": [
+   [
+    "variasi jeda (10 menit)",
+    3.582334041595459,
+    -0.09395203434686043
+   ],
+   [
+    "porsi koneksi web (1 menit)",
+    0.0,
+    0.04739503354950569
+   ],
+   [
+    "porsi koneksi SSH (1 menit)",
+    1.0,
+    0.041525999065555666
+   ],
+   [
+    "porsi koneksi SSH (10 menit)",
+    1.0,
+    0.03843064169914037
+   ],
+   [
+    "rasio port berbeda (10 menit)",
+    0.02040800079703331,
+    0.03783884878698873
+   ],
+   [
+    "porsi koneksi web (10 menit)",
+    0.0,
+    0.032997016125350026
+   ],
+   [
+    "rasio port berbeda (1 menit)",
+    0.04166699945926666,
+    0.0326521257184849
+   ],
+   [
+    "jumlah koneksi (1 menit)",
+    24.0,
+    0.02327141264652145
+   ],
+   [
+    "koneksi tanpa isi (1 menit)",
+    0.04166699945926666,
+    -0.017297308301826957
+   ],
+   [
+    "koneksi ditolak (10 menit)",
+    0.0,
+    -0.014647262482581599
+   ],
+   [
+    "koneksi tanpa isi (10 menit)",
+    0.04081600159406662,
+    -0.01263546071593945
+   ],
+   [
+    "koneksi ditolak (1 menit)",
+    0.0,
+    -0.012349294242935153
+   ],
+   [
+    "jumlah port berbeda (1 menit)",
+    1.0,
+    -0.007493785586427684
+   ],
+   [
+    "jumlah koneksi (10 menit)",
+    49.0,
+    0.006609643676826117
+   ],
+   [
+    "rata-rata jeda (10 menit)",
+    8.487677574157715,
+    -0.006157132015974956
+   ],
+   [
+    "rata-rata jeda (1 menit)",
+    2.5968730449676514,
+    -0.005453415810947247
+   ],
+   [
+    "variasi jeda (1 menit)",
+    1.8327759504318237,
+    -0.0034340139375531134
+   ],
+   [
+    "jumlah port berbeda (10 menit)",
+    1.0,
+    -0.00046950200103341804
+   ]
+  ]
+ },
+ "uji_ganti": {
+  "alert": 2763,
+  "tiga_pendorong_teratas": 0.5599926114082336,
+  "tiga_alasan_yang_ditampilkan": 0.4998532235622406,
+  "tiga_acak": 0.14926809296011925
+ },
+ "alasan_menurunkan": {
+  "minimal_satu": 0.4328628302569671
+ }
+}

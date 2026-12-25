@@ -1,0 +1,13 @@
+#!/var/ossec/framework/python/bin/python3
+"""Dipanggil Wazuh: custom-respons <berkas alert> <token> <alamat>. Meneruskan alert ke layanan respons."""
+import json
+import sys
+import urllib.request
+
+with open(sys.argv[1], encoding="utf-8") as f:
+    alert = json.load(f)
+d = alert["data"]
+isi = {k: d[k] for k in ("ip", "tingkat", "jenis", "skor", "waktu", "alasan_ringkas")}
+isi.update(aturan=alert["rule"]["id"], mitre=alert["rule"].get("mitre", {}).get("id", []), waktu_wazuh=alert["timestamp"])
+urllib.request.urlopen(urllib.request.Request(
+    sys.argv[3], json.dumps(isi).encode(), {"Content-Type": "application/json", "X-Token": sys.argv[2]}), timeout=5)

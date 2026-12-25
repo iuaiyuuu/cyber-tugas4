@@ -1,0 +1,29 @@
+{
+ "dilatih": "2026-12-24T10:43:46+00:00",
+ "fitur": [
+  "n_koneksi_60s",
+  "n_port_60s",
+  "rasio_port_unik_60s",
+  "rasio_tanpa_data_60s",
+  "rasio_reset_60s",
+  "rerata_jeda_60s",
+  "variasi_jeda_60s",
+  "rasio_ssh_60s",
+  "rasio_web_60s",
+  "n_koneksi_600s",
+  "n_port_600s",
+  "rasio_port_unik_600s",
+  "rasio_tanpa_data_600s",
+  "rasio_reset_600s",
+  "rerata_jeda_600s",
+  "variasi_jeda_600s",
+  "rasio_ssh_600s",
+  "rasio_web_600s"
+ ],
+ "kelas": [
+  "brute_ssh",
+  "brute_web",
+  "normal",
+  "port_scan"
+ ]
+}

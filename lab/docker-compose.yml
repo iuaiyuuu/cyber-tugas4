@@ -1,0 +1,209 @@
+# Lab kampus tiruan. Jaringan "internal" tidak punya jalur ke internet dan tidak ada port yang dibuka ke laptop.
+name: lab-tugas4
+
+x-lab: &lab
+  build: .
+  image: lab-tugas4
+  init: true
+  restart: unless-stopped
+  volumes: ["./data:/data"]
+
+services:
+  # portal, ssh, dan suricata berbagi satu alamat (172.30.0.10), jadi Suricata melihat semua trafik ke server
+  portal:
+    <<: *lab
+    command: uvicorn layanan.portal:app --host 0.0.0.0 --port 80 --no-access-log --no-server-header
+    networks: {kampus: {ipv4_address: 172.30.0.10}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;[socket.create_connection(('127.0.0.1',p),2).close() for p in (80,22)]"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ssh:
+    <<: *lab
+    command: python -m layanan.ssh_tiruan
+    network_mode: service:portal
+    depends_on: [portal]
+
+  suricata:
+    image: jasonish/suricata:7.0
+    restart: unless-stopped
+    network_mode: service:portal
+    depends_on: [portal]
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]
+    volumes:
+      - ./suricata/lab.rules:/lab/lab.rules:ro
+      - ./suricata/lab.yaml:/lab/lab.yaml:ro
+      - ./data/suricata:/var/log/suricata
+    command: -i eth0 -k none -S /lab/lab.rules --include /lab/lab.yaml
+
+  pipeline:
+    <<: *lab
+    command: python -m pipeline.langsung
+    environment: {AI: "http://ai:8000"}
+    networks: [analisis]
+    depends_on: {ai: {condition: service_healthy}}
+
+  # Hanya bisa dihubungi pipeline, tidak terlihat dari jaringan kampus
+  ai:
+    build: {context: ., dockerfile: ai/Dockerfile}
+    image: lab-tugas4-ai
+    init: true
+    restart: unless-stopped
+    command: uvicorn ai.layanan:app --host 0.0.0.0 --port 8000 --no-access-log
+    networks: [analisis]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8000/sehat',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Banyak mahasiswa di balik satu IP, seperti Wi-Fi kampus
+  wifi:
+    <<: *lab
+    command: python -m klien.normal --mahasiswa 12 --jeda 20
+    environment: {IP_SAYA: 172.30.0.50}
+    networks: {kampus: {ipv4_address: 172.30.0.50}}
+    depends_on: {portal: {condition: service_healthy}}
+
+  # Satu mahasiswa dari rumah
+  rumah:
+    <<: *lab
+    command: python -m klien.normal --mahasiswa 1 --jeda 15
+    environment: {IP_SAYA: 172.30.0.60}
+    networks: {kampus: {ipv4_address: 172.30.0.60}}
+    depends_on: {portal: {condition: service_healthy}}
+
+  # Staf IT yang memakai web dan SSH
+  staf:
+    <<: *lab
+    command: python -m klien.normal --mahasiswa 1 --staf 1 --jeda 30
+    environment: {IP_SAYA: 172.30.0.40}
+    networks: {kampus: {ipv4_address: 172.30.0.40}}
+    depends_on: {portal: {condition: service_healthy}}
+
+  # Diam sampai diperintah
+  penyerang:
+    <<: *lab
+    command: sleep infinity
+    environment: {IP_SAYA: 172.30.0.66}
+    networks: {kampus: {ipv4_address: 172.30.0.66}}
+    depends_on: {portal: {condition: service_healthy}}
+
+  # Lapisan 4: SIEM. Memakai akun bawaan Wazuh, jadi hanya dibuka di 127.0.0.1
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.14.12
+    hostname: wazuh.manager
+    restart: unless-stopped
+    networks: [siem]
+    environment:
+      INDEXER_URL: https://wazuh.indexer:9200
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: SecretPassword
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/root-ca.pem
+      SSL_CERTIFICATE: /etc/ssl/filebeat.pem
+      SSL_KEY: /etc/ssl/filebeat.key
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: MyS3cr37P450r.*-
+    volumes:
+      - wazuh_api:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_logs:/var/ossec/logs
+      - wazuh_queue:/var/ossec/queue
+      - wazuh_multigroups:/var/ossec/var/multigroups
+      - wazuh_integrations:/var/ossec/integrations
+      - wazuh_active_response:/var/ossec/active-response/bin
+      - wazuh_agentless:/var/ossec/agentless
+      - wazuh_wodles:/var/ossec/wodles
+      - filebeat_etc:/etc/filebeat
+      - filebeat_var:/var/lib/filebeat
+      - ./rahasia/sertifikat/root-ca.pem:/etc/ssl/root-ca.pem:ro
+      - ./rahasia/sertifikat/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
+      - ./rahasia/sertifikat/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+      - ./rahasia/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - ./wazuh/local_rules.xml:/wazuh-config-mount/etc/rules/local_rules.xml:ro
+      - ./wazuh/custom-respons:/wazuh-config-mount/integrations/custom-respons:ro
+      - ./data:/lab:ro
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.14.12
+    hostname: wazuh.indexer
+    restart: unless-stopped
+    networks: [siem]
+    environment: {OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"}
+    ulimits: {memlock: {soft: -1, hard: -1}, nofile: {soft: 65536, hard: 65536}}
+    volumes:
+      - wazuh_indexer:/var/lib/wazuh-indexer
+      - ./rahasia/sertifikat/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - ./rahasia/sertifikat/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key:ro
+      - ./rahasia/sertifikat/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem:ro
+      - ./rahasia/sertifikat/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - ./rahasia/sertifikat/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+      - ./wazuh/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
+      - ./wazuh/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.14.12
+    hostname: wazuh.dashboard
+    restart: unless-stopped
+    networks: [siem, pengelola]
+    ports: ["127.0.0.1:8443:5601"]
+    depends_on: [wazuh.indexer, wazuh.manager]
+    environment:
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: SecretPassword
+      WAZUH_API_URL: https://wazuh.manager
+      DASHBOARD_USERNAME: kibanaserver
+      DASHBOARD_PASSWORD: kibanaserver
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: MyS3cr37P450r.*-
+    volumes:
+      - ./rahasia/sertifikat/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem:ro
+      - ./rahasia/sertifikat/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem:ro
+      - ./rahasia/sertifikat/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem:ro
+      - ./wazuh/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+      - ./wazuh/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+
+  # Lapisan 5: respons bertahap. Halaman analis di http://127.0.0.1:8090
+  respons:
+    <<: *lab
+    command: uvicorn respons.layanan:app --host 0.0.0.0 --port 8090 --no-access-log
+    networks: [siem, pengelola]
+    ports: ["127.0.0.1:8090:8090"]
+    environment: {BERKAS_TOKEN: /run/token, OLLAMA: "http://host.docker.internal:11434"}
+    volumes: ["./data:/data", "./rahasia/token:/run/token:ro"]
+
+  # Memasang blokir di firewall server tiruan saja
+  penegak:
+    <<: *lab
+    command: python -m respons.penegak
+    network_mode: service:portal
+    depends_on: [portal]
+    cap_add: [NET_ADMIN]
+    volumes: ["./data/respons:/data/respons:ro"]
+
+volumes:
+  wazuh_api:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+  wazuh_indexer:
+
+networks:
+  analisis:
+    internal: true
+  siem:
+    internal: true
+  pengelola: {}
+  kampus:
+    internal: true
+    ipam: {config: [{subnet: 172.30.0.0/24}]}

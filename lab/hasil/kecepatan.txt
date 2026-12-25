@@ -1,0 +1,5 @@
+model              median  terlama  token/s       GPU  muat awal  diblokir
+granite4.2:3b       1.1 s    1.5 s       64  2602 MiB      4.7 s     13/16
+gemma4:12b          5.2 s    6.5 s        9  4814 MiB     16.5 s     16/16
+
+16 kasus serangan yang sama dari data latih, prompt yang sama, satu per satu. Laptop RTX 4050 6 GB.

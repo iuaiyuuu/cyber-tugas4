@@ -1,0 +1,48 @@
+Jumlah jendela: {'latih': {'brute_ssh': 818, 'brute_web': 782, 'normal': 2680, 'port_scan': 860}, 'uji': {'brute_ssh': 1069, 'brute_web': 1023, 'normal': 3146, 'port_scan': 1127}}
+
+validasi_silang    PR-AUC  recall@0.5  salah@0.5  recall@0.9  salah@0.9
+regresi_logistik    0.883       81.8%      38.2%       70.0%       8.6%
+pohon_keputusan     0.853       76.6%       7.4%       75.6%       3.5%
+random_forest       0.948       80.2%       4.0%       57.6%       0.0%
+
+uji                PR-AUC  recall@0.5  salah@0.5  recall@0.9  salah@0.9
+regresi_logistik    0.870       80.3%      41.5%       51.0%       1.5%
+pohon_keputusan     0.764       71.2%      13.8%       69.4%      10.9%
+random_forest       0.885       72.9%      13.2%       62.9%       4.3%
+
+Recall Random Forest per serangan (ambang 0.5 | 0.9)
+  brute_ssh cepat           99.2%   96.0%  (n=125)
+  brute_ssh lambat          80.2%   68.6%  (n=551)
+  brute_ssh lebih_lambat     4.7%    0.0%  (n=254)
+  brute_ssh dari_wifi       99.3%   28.8%  (n=139)
+  brute_web cepat          100.0%   82.0%  (n=150)
+  brute_web lambat          54.2%   41.9%  (n=559)
+  brute_web lebih_lambat     4.1%    0.0%  (n=271)
+  brute_web dari_wifi       97.7%   25.6%  (n=43)
+  port_scan cepat          100.0%  100.0%  (n=126)
+  port_scan lambat         100.0%  100.0%  (n=580)
+  port_scan lebih_lambat   100.0%   98.6%  (n=276)
+  port_scan dari_wifi       99.3%   96.6%  (n=145)
+Alarm salah per peran (ambang 0.5 | 0.9)
+  aplikasi_hp               34.8%   28.6%
+  backup_ssh                 5.4%    0.0%
+  krs                        8.4%    2.0%
+  pemantau                  36.1%    0.2%
+  rumah                      4.5%    0.0%
+  staf                       3.6%    0.0%
+  wifi                       0.4%    0.0%
+  wifi_disusupi             50.0%    0.0%
+Alarm salah bila peran itu tidak ada saat latih (ambang 0.5 | 0.9)
+  backup_ssh               100.0%    0.0%
+  krs                       77.6%   20.7%
+  pemantau                  78.2%   30.7%
+  rumah                     44.9%    8.7%
+  staf                      46.8%    0.0%
+  wifi                      62.5%    0.0%
+Dengan semua fitur (0.5): recall 91.4%, alarm salah 10.4%
+Sesi yang pernah ditandai:
+  serangan cepat   dari 10: Suricata 10, AI>=0.5 10, AI>=0.9 10
+  serangan lambat  dari 20: Suricata 2, AI>=0.5 20, AI>=0.9 13
+  normal           dari 21: Suricata 5, AI>=0.5 20, AI>=0.9 3
+Fitur terpenting: variasi_jeda_600s, rerata_jeda_600s, rasio_port_unik_60s, rasio_tanpa_data_60s, rerata_jeda_60s, rasio_reset_600s, rasio_reset_60s, rasio_tanpa_data_600s
+Latensi ms: {'onnx': {'p50': 0.08, 'p95': 0.15}, 'onnx_dan_shap': {'p50': 4.09, 'p95': 4.55}}

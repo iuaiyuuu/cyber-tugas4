@@ -1,0 +1,12 @@
+Data latih. Satuan: sesi. normal 18, wifi 3, penyerang 21
+
+                                       NORMAL              WI-FI DISUSUPI            PENYERANG          KASUS
+pengambil keputusan             blokir manusia   bebas  blokir manusia   lolos  blokir manusia   lolosdinilai
+Tanpa LLM (semua ke manusia)         0      15       3       0       2       1      19       2       0     28
+Aturan sederhana                     0       0      18       0       1       2      21       0       0     47
+Granite polos                       10       0       8       2       0       1      21       0       0     51
+Granite polos + pagar                6       4       8       0       2       1      20       1       0     41
+Granite maksimal                     0       1      17       0       1       2      21       0       0     48
+Granite maksimal + pagar             0       1      17       0       1       2      21       0       0     48
+
+blokir = pernah diblokir. manusia = masuk antrean, tidak diblokir. bebas/lolos = tidak keduanya.

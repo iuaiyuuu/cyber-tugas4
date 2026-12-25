@@ -1,0 +1,29 @@
+%YAML 1.1
+---
+# Ditambahkan di atas konfigurasi bawaan Suricata.
+vars:
+  address-groups:
+    HOME_NET: "[172.30.0.10/32]"
+    EXTERNAL_NET: "any"
+  port-groups:
+    HTTP_PORTS: "80"
+    SSH_PORTS: "22"
+    TEREDO_PORTS: "3544"
+    GENEVE_PORTS: "6081"
+    VXLAN_PORTS: "4789"
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert
+        - http: {extended: yes}
+        - ssh
+        - flow
+
+# Flow ditutup lebih cepat dari bawaan supaya deteksi tidak menunggu lama
+flow-timeouts:
+  default: {new: 5, established: 60, closed: 0, bypassed: 10, emergency-new: 2, emergency-established: 20, emergency-closed: 0, emergency-bypassed: 5}
+  tcp: {new: 5, established: 60, closed: 1, bypassed: 10, emergency-new: 2, emergency-established: 20, emergency-closed: 1, emergency-bypassed: 5}

@@ -1,0 +1,46 @@
+<!-- Aturan lab. Skor dan tingkat dihitung layanan AI; Wazuh memberi level dan teknik MITRE ATT&CK. -->
+<group name="lab,ai_skor,">
+  <rule id="100100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="sumber">^ai_lab$</field>
+    <description>Skor AI lab</description>
+  </rule>
+</group>
+
+<group name="lab,ai_ancaman,">
+  <rule id="100110" level="8">
+    <if_sid>100100</if_sid>
+    <field name="tingkat">^sedang$</field>
+    <description>AI mencurigai $(jenis) dari $(ip), skor $(skor)</description>
+  </rule>
+  <rule id="100111" level="8">
+    <if_sid>100110</if_sid>
+    <field name="jenis">^port_scan$</field>
+    <description>AI mencurigai port scan dari $(ip), skor $(skor)</description>
+    <mitre><id>T1046</id></mitre>
+  </rule>
+  <rule id="100112" level="8">
+    <if_sid>100110</if_sid>
+    <field name="jenis">^brute_</field>
+    <description>AI mencurigai brute force ($(jenis)) dari $(ip), skor $(skor)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+  <rule id="100120" level="12">
+    <if_sid>100100</if_sid>
+    <field name="tingkat">^tinggi$</field>
+    <description>AI yakin ada $(jenis) dari $(ip), skor $(skor)</description>
+  </rule>
+  <rule id="100121" level="12">
+    <if_sid>100120</if_sid>
+    <field name="jenis">^port_scan$</field>
+    <description>AI yakin ada port scan dari $(ip), skor $(skor)</description>
+    <mitre><id>T1046</id></mitre>
+  </rule>
+  <rule id="100122" level="12">
+    <if_sid>100120</if_sid>
+    <field name="jenis">^brute_</field>
+    <description>AI yakin ada brute force ($(jenis)) dari $(ip), skor $(skor)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+</group>

@@ -1,0 +1,2 @@
+# Skrip di kontainer Linux harus memakai akhir baris LF, juga saat di-clone di Windows
+* text=auto eol=lf

@@ -1,0 +1,20 @@
+# Hak cipta penerbit: daftar pustaka ada di paper, PDF tidak ikut
+pdfsource/
+# Token, sertifikat, dan kunci penyamaran IP dibuat ulang oleh lab/siapkan.py
+lab/rahasia/
+lab/data/*
+!lab/data/.gitkeep
+__pycache__/
+*.pyc
+*.part
+paper/*.aux
+paper/*.log
+# Catatan kerja, cadangan, dan sumber lama paper. Paper yang berlaku: paper-tugas4.docx dan .pdf
+catatan-penelitian.md
+kerangka-kerja.md
+paper/*cadangan*
+paper/~$*
+paper/main.*
+paper/bagian/
+paper/bangun.sh
+paper/ke_word.py
