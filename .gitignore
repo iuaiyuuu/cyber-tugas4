@@ -18,6 +18,6 @@ paper/main.*
 paper/bagian/
 paper/bangun.sh
 paper/ke_word.py
-# Catatan pribadi dan bahan thumbnail YouTube
+# Catatan pribadi dan bahan video
 demo/New Text Document.txt
-video/thumbnail*
+video/

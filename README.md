@@ -164,7 +164,6 @@ Data tetap tersimpan. Nyalakan lagi dengan `docker compose up -d`.
 |---|---|
 | `lab/` | Kode sistem, skrip uji, model, dan hasil pengujian |
 | `demo/` | File .bat untuk menyalakan lab dan mencoba serangan |
-| `video/` | Slide presentasi dan langkah demo |
 | `bukti/` | 44 screenshot tiap tahap beserta keterangannya |
 | `paper/` | Paper dalam Word dan PDF, beserta gambarnya |
 
