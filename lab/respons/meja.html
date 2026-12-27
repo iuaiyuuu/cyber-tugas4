@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meja analis</title>
+<style>
+:root{--t:#1d1a24;--r:#4a4455;--g:#e3dcea;--gt:#ccc3d7;--b:#fff;--l:#fef7ff;--l1:#faf6fe;--l2:#f3ebf9;--l3:#e8e0ee;--u:#5300b7;--u2:#6d28d9;
+--m:#ba1a1a;--mb:#ffdad6;--mt:#93000a;--k:#8f4200;--kb:#ffdbc8;--kt:#522300;--h:#006c4a;--hb:#82f5c1;--ht:#00513a;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}body{font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;margin:0;color:var(--t);background:var(--l)}
+header{background:var(--l);border-bottom:1px solid var(--g);padding:14px max(32px,calc((100vw - 1376px)/2));display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+h1{font-size:24px;font-weight:600;letter-spacing:-.3px;margin:0}h2{font-size:18px;font-weight:600;letter-spacing:-.1px;margin:0}
+main{max-width:1440px;margin:0 auto;padding:32px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 20px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hidup{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:99px;background:var(--hb);color:var(--ht);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}.hidup i{width:8px;height:8px;border-radius:50%;background:var(--h)}.putus{background:var(--mb);color:var(--mt)}.putus i{background:var(--m)}
+.lap{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.lap label{color:var(--r);font-size:13px}
+button,input,select{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--gt);background:var(--b);color:var(--t);transition:background .15s,border-color .15s,color .15s}button{cursor:pointer;font-weight:600;background:var(--l1)}button:hover{background:var(--l2)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--u);outline-offset:2px}button.utama{display:inline-flex;align-items:center;gap:8px;background:var(--u);border-color:var(--u);color:#fff}button.utama:hover{background:var(--u2)}button.blok{background:var(--m);border-color:var(--m);color:#fff}button.blok:hover{background:var(--mt)}
+.kecil{padding:4px 11px;font-size:13px;white-space:nowrap}.bahaya{background:var(--mb);border-color:var(--mb);color:var(--mt)}.bahaya:hover{background:var(--m);border-color:var(--m);color:#fff}
+.angka{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.angka button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 16px;padding:16px 22px;border-radius:16px;border-color:var(--g);background:var(--b);font-weight:400;text-align:right;color:var(--r)}.angka button:hover{border-color:var(--gt);background:var(--l1)}
+.angka b{grid-row:1/3;text-align:left;font-size:36px;line-height:1.1;font-weight:600;letter-spacing:-.7px;color:var(--t);font-variant-numeric:tabular-nums}.angka span{align-self:end}.angka i{align-self:start;font-style:normal;font-size:13px;font-weight:600;color:var(--u);margin-top:3px}.angka button:hover i{text-decoration:underline}
+section{background:var(--b);border:1px solid var(--g);border-radius:16px;padding:24px;min-width:0}.penuh{grid-column:1/-1}.atas{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.atas h2.kecilh{font-size:16px}.atas>span{color:var(--r);font-size:13px;font-variant-numeric:tabular-nums}.atas>.jml{background:var(--l2);border-radius:99px;padding:1px 10px;font-weight:600}
+.kasus{border-top:1px solid var(--g);padding:12px 0;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.kasus:first-of-type{border:0;padding-top:0}.kasus:last-child{padding-bottom:0}.kasus p{margin:4px 0 0;color:var(--r)}.aksi{display:flex;gap:8px;flex-shrink:0}
+.kosong{color:var(--r);margin:0}.sepi{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--l1);color:var(--r);margin:0}.sepi svg{color:var(--h)}
+.info{position:relative;display:inline-block;margin-left:6px;letter-spacing:0}.info button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:var(--l2);color:var(--r)}.info button:hover{background:var(--l3);color:var(--t)}.info svg{width:16px;height:16px}
+#ket-skor{display:none;position:absolute;left:0;top:calc(100% + 8px);z-index:2;width:400px;padding:14px 16px;background:var(--b);border:1px solid var(--gt);border-radius:12px;box-shadow:0 8px 24px #1d1a2426;font-size:14px;font-weight:400}
+#ket-skor>span{display:block}#ket-skor>span+span{margin-top:3px}#ket-skor .poin{padding-left:14px;position:relative}#ket-skor .poin::before{content:"•";position:absolute;left:2px}#ket-skor>.jarak{margin-top:12px}#ket-skor b{font-weight:600}.info:hover #ket-skor,.info.buka #ket-skor{display:block}.info::after{content:"";position:absolute;left:0;top:100%;width:100%;height:9px}
+.tabel{border:1px solid var(--g);border-radius:12px;overflow:hidden}table{width:100%;border-collapse:collapse}th{font-weight:600;color:var(--r);font-size:13px;background:var(--l1)}th,td{text-align:left;padding:7px 14px;border-bottom:1px solid var(--g);vertical-align:middle}.tabel tbody tr:last-child td{border-bottom:0}.tabel th:last-child{text-align:right}.tabel td:last-child .aksi{justify-content:flex-end}.tabel tbody tr:hover td{background:var(--l1)}
+.tabel th{padding:13px 18px}.tabel td{padding:14px 18px}.tabel td:not(.satu){white-space:nowrap}td{font-variant-numeric:tabular-nums}.jam,.ip{white-space:nowrap}.jam,.ip.tebal,.nilai{font-family:var(--mono);font-size:13px}.jam{color:var(--r)}.ip .wifi{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.batang{display:inline-block;width:112px;height:8px;border-radius:99px;background:var(--l3);margin-right:12px;vertical-align:middle;overflow:hidden}.batang i{display:block;height:100%;min-width:3px;border-radius:99px}
+.tinggi{color:var(--m)}.sedang{color:var(--k)}.rendah{color:var(--h)}.batang .tinggi{background:var(--m)}.batang .sedang{background:#c86214}.batang .rendah{background:var(--h)}.tebal{font-weight:600}
+.wifi,.normal,.tanda{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 10px;white-space:nowrap}.wifi{border:1px solid var(--gt);background:var(--l1);margin-left:8px;color:var(--r)}.normal{color:var(--r);background:#efedf1;font-weight:400}.tanda.merah{background:var(--mb);color:var(--mt)}.tanda.oranye{background:var(--kb);color:var(--kt)}
+td .wifi{display:block;margin:2px 0 0;padding:0;border:0;background:none;font-weight:400;line-height:1.2}td .ip.tebal{display:inline-block;line-height:1.3}tr.blokir td,.tabel tbody tr.blokir:hover td{background:#ffedea}tr.blokir .tanda.merah{background:var(--m);color:#fff}tr.baru td{animation:b 6s}@keyframes b{from{background:#fff0c2}}
+td.satu{max-width:0;width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saring{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.saring label{display:flex;gap:8px;align-items:center;color:var(--r);font-size:13px}.saring input,.saring select{background-color:var(--l1);font-size:14px;padding:7px 12px}.cari{position:relative;width:250px}.cari svg{position:absolute;left:11px;top:9px;color:var(--r);pointer-events:none}.cari input{width:100%;padding-left:36px}#semua{margin-top:12px}[hidden]{display:none!important}
+#pesan:empty{display:none}#pesan{grid-column:1/-1;position:sticky;top:8px;z-index:3;background:#332f39;color:#f6eefc;border-radius:12px;padding:11px 16px}#pesan a{color:#d3bbff}a{color:var(--u)}ul{margin:0;padding:0;list-style:none;display:flex;gap:6px 20px;flex-wrap:wrap}
+section:focus{outline:none}section.sorot{animation:s 1.8s}@keyframes s{0%,60%{box-shadow:0 0 0 3px #b794f6}}
+dialog{width:min(860px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--gt);border-radius:16px;color:var(--t);box-shadow:0 16px 48px #1d1a2440}dialog::backdrop{background:#332f3980}
+.mkepala{position:sticky;top:0;z-index:1;background:var(--b);display:flex;gap:12px;align-items:center;padding:14px 22px;border-bottom:1px solid var(--g)}.mkepala h2{flex:1}#tutup{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--l2)}
+#misi{padding:18px 22px 22px;overflow-x:auto}#misi h3{font-size:15px;font-weight:600;margin:22px 0 8px}#misi p{margin:4px 0 8px}#misi td{overflow-wrap:anywhere}.data{display:grid;grid-template-columns:max-content 1fr;gap:4px 18px;margin:0}.data dt{color:var(--r)}.data dd{margin:0}
+.asli{border-radius:12px;background:var(--l1);border:1px solid var(--g);padding:10px 14px;overflow-wrap:anywhere}.redup{color:var(--r);font-size:13px}.kaki{display:flex;gap:8px;margin-top:22px}
+@media(max-width:1100px){.angka{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){header{padding:14px 16px}main{grid-template-columns:minmax(0,1fr);padding:16px}.lap{margin-left:0}section{padding:16px}.tabel{overflow-x:auto}.info{position:static}#ket-skor{position:static;width:auto;margin-top:8px}.info:not(.buka):hover #ket-skor{display:none}td.satu{max-width:240px;width:auto}.kasus{flex-wrap:wrap}}
+@media(max-width:520px){.angka button{display:block;text-align:left;padding:14px}.angka b,.angka i{display:block}.cari{width:100%}}
+@media(prefers-reduced-motion:reduce){tr.baru td{animation:none}tr.baru:not(.blokir) td{background:#fff0c2}section.sorot{animation:none;outline:3px solid #b794f6}*{transition:none!important}}
+</style>
+<svg hidden><symbol id="i-berkas" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-cek" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="i-perisai" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/><path d="m9 12 2 2 4-5"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol><symbol id="i-cari" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol><symbol id="i-tutup" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<header><h1>Meja analis</h1><span class="hidup" id="hidup"><i></i><span>Menghubungkan</span></span>
+<div class="lap"><label for="tgl">Laporan tanggal</label><input type="date" id="tgl"><button class="utama" id="harian"><svg aria-hidden="true"><use href="#i-berkas"/></svg>Buat laporan harian</button></div></header>
+<main>
+<div id="pesan" role="status"></div>
+<div class="angka"><button id="k1"><b id="n1">0</b><span>alert hari ini</span><i>Lihat daftar →</i></button><button id="k2"><b id="n2">0</b><span>sedang diblokir</span><i>Ke panel →</i></button><button id="k3"><b id="n3">0</b><span>menunggu keputusan</span><i>Ke panel →</i></button><button id="k4"><b id="n4">0</b><span>dijawab Granite hari ini</span><i>Saring riwayat →</i></button></div>
+<section id="p-antrean" tabindex="-1"><div class="atas"><h2 class="kecilh">Menunggu keputusan</h2><span class="jml" id="c-antrean">0</span></div><div id="antrean"></div></section>
+<section id="p-blokir" tabindex="-1"><div class="atas"><h2 class="kecilh">Sedang diblokir</h2><span class="jml" id="c-blokir">0</span></div><div id="blokir"></div></section>
+<section class="penuh"><div class="atas"><h2 class="judul">Skor Sistem tiap IP <span class="info"><button id="info-skor" aria-label="Penjelasan skor" aria-expanded="false" aria-controls="ket-skor"><svg aria-hidden="true"><use href="#i-info"/></svg></button><span id="ket-skor" role="note">
+<span>IP aktif 1 menit terakhir beserta skor tertingginya:</span>
+<span class="poin"><b class="rendah">&lt; 0,5</b>: Dicatat, akses tetap terbuka.</span>
+<span class="poin"><b class="sedang">0,5–0,9</b>: Ditinjau oleh Granite.</span>
+<span class="poin"><b class="tinggi">≥ 0,9</b>: Blokir otomatis 2 menit (kecuali Wi-Fi bersama).</span>
+<span class="jarak"><b>SHAP:</b></span>
+<span>+ menaikkan risiko</span>
+<span>− menurunkan risiko</span></span></span></h2><span id="c-skor"></span></div><div class="tabel"><table><thead><tr><th>Jam</th><th>IP</th><th>Skor</th><th>Dugaan</th><th>Alasan SHAP terkuat</th><th>Aksi</th></tr></thead><tbody id="skor"></tbody></table></div></section>
+<section class="penuh" id="p-riwayat" tabindex="-1"><div class="atas"><h2>Riwayat tindakan hari ini</h2><span id="hitung" role="status"></span></div>
+<div class="saring"><span class="cari"><svg aria-hidden="true"><use href="#i-cari"/></svg><input type="search" id="f-ip" placeholder="Cari IP..." aria-label="Cari IP"></span><label>Oleh <select id="f-oleh"><option value="">Semua</option><option value="sistem">Sistem</option><option value="granite">Granite</option><option value="analis">Manusia</option></select></label>
+<label>Tindakan <select id="f-tindakan"><option value="">Semua</option><option value="blokir_sementara">Diblokir</option><option value="ditolak">Diabaikan</option><option value="diteruskan">Diserahkan ke manusia</option><option value="blokir_berakhir">Blokir berakhir</option></select></label>
+<button class="kecil" id="f-hapus" hidden>Hapus filter</button></div><div class="tabel"><table><thead><tr><th>Jam</th><th>IP</th><th>Tindakan</th><th>Oleh</th><th>Alasan</th><th>Aksi</th></tr></thead><tbody id="riwayat"></tbody></table></div><button class="kecil" id="semua" hidden></button></section>
+<section class="penuh"><div class="atas"><h2>Laporan tersimpan</h2></div><ul id="laporan"></ul></section>
+</main>
+<dialog id="modal" aria-labelledby="mjudul"><div class="mkepala"><button class="kecil" id="kembali" hidden>← Kembali</button><h2 id="mjudul"></h2><button id="tutup" aria-label="Tutup"><svg aria-hidden="true"><use href="#i-tutup"/></svg></button></div><div id="misi"></div></dialog>
+<script nonce="@NONCE@">
+const TOKEN="@TOKEN@",$=i=>document.getElementById(i);
+const JENIS={port_scan:"Port scan",brute_web:"Tebak password web",brute_ssh:"Tebak password SSH",manual:"Blokir manual"};
+const NAMA={catat:"Dicatat",tanya_analis:"Masuk antrean",blokir_sementara:"Diblokir 2 menit",ditolak:"Diabaikan",blokir_dilepas:"Blokir dilepas",blokir_berakhir:"Blokir berakhir",ditutup:"Dinilai normal, akses tetap terbuka",diteruskan:"Diserahkan ke manusia",granite_gagal:"Granite tidak menjawab"};
+const OLEH={sistem:"Sistem",granite:"Granite",analis:"Manusia"};
+// Semua teks dipasang lewat textContent, jadi isi log tidak bisa menjadi kode halaman.
+function el(t,k,...isi){const e=document.createElement(t);if(k)e.className=k;e.append(...isi.filter(x=>x!=null));return e}
+const jam=w=>new Date(w).toLocaleTimeString("id-ID",{hour12:false}),angka=(n,d=2)=>n.toFixed(d).replace(".",","),rapi=t=>(t||"").replace(/^AI /,"Sistem ");
+const kosong=t=>el("p","kosong",t),tingkat=s=>s>=.9?"tinggi":s>=.5?"sedang":"rendah";
+function sepi(ikon,t){const n="http://www.w3.org/2000/svg",v=document.createElementNS(n,"svg"),u=document.createElementNS(n,"use");u.setAttribute("href","#i-"+ikon);v.setAttribute("aria-hidden","true");v.append(u);return el("p","sepi",v,t)}
+const TANDA={blokir_sementara:"merah",tanya_analis:"oranye",diteruskan:"oranye",granite_gagal:"oranye"},namaTindakan=t=>TANDA[t]?el("span","tanda "+TANDA[t],NAMA[t]||t):NAMA[t]||t;
+const ipSel=(ip,b)=>el("span","ip tebal",ip,b.includes(ip)?el("span","wifi","Wi-Fi bersama"):null);
+let dikenal=null,sibuk=false,D=null,semua=false,ditekan=false;
+const terakhir={},BATAS=15;
+async function kirim(ke,isi){
+  try{const r=await fetch(ke,{method:"POST",body:new URLSearchParams({...isi,token:TOKEN})}),j=await r.json().catch(()=>({}));
+    if(!r.ok){pesan(typeof j.detail==="string"?j.detail:"Gagal. Muat ulang halaman ini.");return null}return j}
+  catch{pesan("Layanan tidak terhubung.");return null}}
+let jeda;
+function pesan(...isi){clearTimeout(jeda);$("pesan").replaceChildren(...isi)}
+function pesanSebentar(t){pesan(t);jeda=setTimeout(()=>pesan(),6000)}
+
+// Tombol diberi kunci tetap supaya fokus keyboard tidak hilang saat tabel diperbarui.
+function tombol(teks,kelas,kunci,aksi){const b=el("button",kelas,teks);b.dataset.k=kunci;b.onclick=()=>aksi(b);return b}
+const HASIL={setuju:"diblokir 2 menit.",tolak:"diabaikan, akses tetap terbuka.",lepas:"sudah bisa mengakses lagi.",blokir:"diblokir 2 menit."};
+async function putuskan(ip,aksi,b){if(b)b.disabled=true;const j=await kirim("/putuskan",{ip,aksi});if(j)pesanSebentar(`${ip} ${HASIL[aksi]}`);else if(b)b.disabled=false;await ambil()}
+const diblokir=ip=>D.blokir.some(b=>b.ip===ip),bolehBlokir=ip=>!diblokir(ip)&&!D.bersama.includes(ip)&&!D.kebal.includes(ip);
+const tCabut=(ip,k,kelas="kecil")=>tombol("Cabut blokir",kelas,"cabut"+k,b=>{tutupModal();putuskan(ip,"lepas",b)});
+const tBlokir=(ip,k)=>tombol("Blokir","kecil bahaya","blokir"+k,()=>tanyaBlokir(ip));
+const tDetail=(k,buka)=>tombol("Detail","kecil","detail"+k,buka);
+
+// Satu modal untuk semua: daftar alert, detail, dan konfirmasi.
+const modal=$("modal");let balik=null,urutan=0,tekanLuar=false;
+function bukaModal(judul,isi,kembali){urutan++;balik=kembali||null;$("mjudul").textContent=judul;$("kembali").hidden=!balik;$("misi").replaceChildren(...isi.filter(x=>x!=null));
+  if(!modal.open)modal.showModal();modal.scrollTop=0;return urutan}
+function tutupModal(){if(modal.open)modal.close()}
+$("tutup").onclick=tutupModal;$("kembali").onclick=()=>balik&&balik();
+modal.addEventListener("pointerdown",e=>{tekanLuar=e.target===modal});modal.addEventListener("click",e=>{if(e.target===modal&&tekanLuar)tutupModal()});
+modal.addEventListener("close",()=>{urutan++});
+
+const judulTabel=(...n)=>el("thead","",el("tr","",...n.map(x=>el("th","",x))));
+function daftarData(...p){const d=el("dl","data");for(const[n,v]of p)if(v!=null&&v!=="")d.append(el("dt","",n),el("dd","",v));return d}
+const dugaan=(jenis,mitre)=>jenis?(JENIS[jenis]||jenis)+(mitre&&mitre.length?` (${[].concat(mitre).join(", ")})`:""):"";
+const persen=(s)=>el("span","nilai tebal "+tingkat(s),angka(s));
+
+// Ringkasan disusun dari angka yang diterima Granite, bukan terjemahan kalimatnya.
+function ringkas(r){
+  if(r.oleh!=="granite"||!r.fakta)return rapi(r.alasan);
+  const f=r.fakta,p=[];
+  if(f.logins)p.push(f.failed_logins?`${f.failed_logins} dari ${f.logins} login gagal`:`${f.logins} login, semua berhasil`);
+  if(f.different_ports>3||f.refused_connections)p.push(`${f.different_ports} port dicoba, ${f.refused_connections} koneksi ditolak`);
+  if(!p.length)p.push(`${f.connections_last_10_min} koneksi, tidak ada login`);
+  if(f.shared_ip)p.push("IP dipakai bersama");
+  return p.join(", ")}
+const NAMA_FAKTA={ids_score:"Skor",shared_ip:"IP dipakai bersama",connections_last_10_min:"Koneksi (10 menit)",different_ports:"Port berbeda",refused_connections:"Koneksi ditolak",logins:"Login",failed_logins:"Login gagal",successful_logins:"Login berhasil",different_usernames:"Username berbeda"};
+const JAWAB={BLOCK:"BLOCK (blokir)",CLOSE:"CLOSE (dinilai normal)",ASK_HUMAN:"ASK_HUMAN (serahkan ke manusia)"};
+
+async function detail(ip,waktu,r,kembali){
+  const shap=el("div","",el("p","redup","Memuat...")),log=el("div","",el("p","redup","Memuat...")),isi=[],skor=r.skor??r.fakta?.ids_score;
+  isi.push(daftarData(["IP",ipSel(ip,D.bersama)],["Jam",jam(waktu)],["Skor",skor!=null?persen(skor):null],["Dugaan",skor!=null&&skor<.5?el("span","normal","Normal"):dugaan(r.jenis,r.mitre)],["Tindakan",r.tindakan?namaTindakan(r.tindakan):null],["Oleh",r.oleh?OLEH[r.oleh]||r.oleh:null]));
+  if(r.oleh==="granite"){
+    isi.push(el("h3","","Alasan Granite"),el("p","",ringkas(r)+"."),el("div","asli",r.alasan||"Tidak ada teks."),el("p","redup","Baris pertama disusun dari angka di bawah. Kotak itu teks asli Granite, berbahasa Inggris."),
+      daftarData(["Jawaban Granite",JAWAB[r.jawaban_model]||r.jawaban_model],["Pagar kode",r.diubah_pagar?`Mengubah jawaban: ${r.diubah_pagar}`:"Tidak mengubah jawaban"]));
+    if(r.fakta)isi.push(el("h3","","Angka yang diterima Granite"),daftarData(...Object.entries(NAMA_FAKTA).filter(([k])=>k in r.fakta).map(([k,n])=>[n,typeof r.fakta[k]==="boolean"?(r.fakta[k]?"Ya":"Tidak"):String(r.fakta[k]).replace(".",",")])))}
+  else if(r.alasan)isi.push(el("h3","","Alasan"),el("p","",rapi(r.alasan)+"."));
+  isi.push(el("h3","","Alasan SHAP"),shap,el("h3","","Log IP, 10 menit sebelumnya"),log);
+  const kaki=el("div","kaki");if(diblokir(ip))kaki.append(tCabut(ip,"modal",""));else if(bolehBlokir(ip))kaki.append(tBlokir(ip,"modal"));if(kaki.childNodes.length)isi.push(kaki);
+  const ini=bukaModal("Detail "+ip,isi,kembali);
+  let d;try{const q=new URLSearchParams({ip,sampai:waktu});if(skor!=null)q.set("skor",skor);const j=await fetch("/detail?"+q);if(!j.ok)throw 0;d=await j.json()}catch{d=null}
+  if(ini!==urutan)return;
+  if(!d){for(const x of[shap,log])x.replaceChildren(el("p","redup","Gagal dimuat. Tutup lalu buka lagi."));return}
+  if(d.skor){const m=Math.max(...d.skor.alasan.map(a=>Math.abs(a.pengaruh)),.01);
+    shap.replaceChildren(el("p","redup",`Tiga pengaruh terbesar pada skor ${angka(d.skor.skor)}, jam ${jam(d.skor.waktu)}.`),el("table","",judulTabel("Perilaku","Nilai","Pengaruh"),el("tbody","",...d.skor.alasan.map(a=>{const naik=a.pengaruh>=0,i=el("i",naik?"tinggi":"rendah");i.style.width=Math.abs(a.pengaruh)/m*100+"%";
+      return el("tr","",el("td","",a.arti),el("td","",a.nilai.toLocaleString("id-ID",{maximumFractionDigits:2})),el("td","ip",el("span","batang",i),el("span","tebal "+(naik?"tinggi":"rendah"),(naik?"+":"−")+angka(Math.abs(a.pengaruh))),naik?" menaikkan":" menurunkan"))}))))}
+  else shap.replaceChildren(el("p","redup","Tidak ada skor untuk IP ini pada waktu itu."));
+  log.replaceChildren(...(d.log.length?[el("p","redup",`${d.log.length} catatan terbaru dari ${d.jumlah_log}. Username dan program ditulis oleh pengirim, jadi belum tentu benar.`),el("table","",judulTabel("Jam","Layanan","Kegiatan","Hasil"),el("tbody","",...d.log.map(b=>el("tr","",el("td","jam",jam(b.waktu)),el("td","",b.layanan),
+    el("td","",b.jenis==="login"?`Login sebagai ${b.username}`:`${b.metode||""} ${b.jalur||b.jenis}`,b.user_agent?el("div","redup",b.user_agent):null),el("td","",b.jenis==="login"?el("span",b.berhasil?"rendah":"tinggi",b.berhasil?"Berhasil":"Gagal"):String(b.status??""))))))]
+    :[el("p","redup","Tidak ada login atau akses yang tercatat. Port scan memang tidak meninggalkan catatan di sini.")]))}
+
+function tanyaBlokir(ip){const ya=el("button","blok","Blokir 2 menit"),batal=el("button","","Batal");ya.onclick=()=>{tutupModal();putuskan(ip,"blokir")};batal.onclick=tutupModal;
+  bukaModal(`Blokir ${ip}?`,[el("p","",`Akses ${ip} ke server diputus selama 2 menit, lalu terbuka lagi sendiri. Kamu bisa mencabutnya lebih cepat.`),el("div","kaki",ya,batal)]);ya.focus()}
+
+const ALERT=r=>r.oleh==="sistem"&&(r.tindakan==="tanya_analis"||r.tindakan==="blokir_sementara");
+function statusAlert(i){ // tindakan terakhir untuk IP itu, sampai alert berikutnya
+  const r=D.riwayat[i];let akhir=r.tindakan==="blokir_sementara"?r.tindakan:"",baru=true;
+  for(let j=i-1;j>=0;j--){const x=D.riwayat[j];if(x.ip!==r.ip)continue;if(["ditutup","ditolak","blokir_berakhir","blokir_dilepas"].includes(akhir))break;if(ALERT(x)&&!(x.tindakan==="blokir_sementara"&&(!akhir||akhir==="diteruskan"))){baru=false;break}if(["blokir_sementara","ditutup","ditolak","diteruskan","blokir_berakhir","blokir_dilepas"].includes(x.tindakan))akhir=x.tindakan}
+  if(akhir==="blokir_sementara")return baru&&diblokir(r.ip)?"Sedang diblokir":"Blokir berakhir";
+  if(akhir==="blokir_berakhir"||akhir==="blokir_dilepas")return"Blokir berakhir";
+  if(akhir==="ditutup")return"Dinilai normal";if(akhir==="ditolak")return"Diabaikan";
+  return baru&&D.antrean.some(a=>a.ip===r.ip)?(akhir?"Menunggu manusia":"Dinilai Granite"):"Belum diputuskan"}
+function daftarAlert(){
+  const a=D.riwayat.map((r,i)=>[r,i]).filter(([r])=>ALERT(r));
+  bukaModal(`${a.length} alert hari ini`,[a.length?el("table","",judulTabel("Jam","IP","Skor","Dugaan","Status","Aksi"),el("tbody","",...a.map(([r,i])=>el("tr","",el("td","jam",jam(r.waktu)),el("td","",ipSel(r.ip,D.bersama)),el("td","",persen(r.skor)),el("td","",dugaan(r.jenis,r.mitre)),el("td","",statusAlert(i)),el("td","",tDetail("a"+r.waktu,()=>detail(r.ip,r.waktu,r,daftarAlert))))))):kosong("Belum ada alert hari ini.")])}
+
+function isi(id,kunci,buat){ // digambar ulang hanya kalau datanya berubah
+  kunci=JSON.stringify(kunci);if(terakhir[id]===kunci)return;terakhir[id]=kunci;const w=$(id),f=w.contains(document.activeElement)?document.activeElement.dataset.k:null;
+  w.replaceChildren(...buat());if(f){const b=[...w.querySelectorAll("button")].find(b=>b.dataset.k===f);if(b)b.focus()}}
+const barisKosong=(n,t)=>{const c=el("td","kosong",t);c.colSpan=n;return el("tr","",c)};
+
+function gambarRiwayat(){
+  const d=D,ip=$("f-ip").value.trim(),oleh=$("f-oleh").value,tin=$("f-tindakan").value,aktif=!!(ip||oleh||tin);
+  const cocok=d.riwayat.filter(r=>(!ip||r.ip.includes(ip))&&(!oleh||r.oleh===oleh)&&(!tin||r.tindakan===tin||(tin==="blokir_berakhir"&&r.tindakan==="blokir_dilepas")));
+  const tampil=aktif||semua?cocok:cocok.slice(0,BATAS),id=r=>r.waktu+r.ip+r.tindakan,lama=dikenal,blokirAkhir={};
+  for(const r of d.riwayat)if(r.tindakan==="blokir_sementara"&&!blokirAkhir[r.ip]&&diblokir(r.ip))blokirAkhir[r.ip]=id(r);
+  $("f-hapus").hidden=!aktif;$("hitung").textContent=`${tampil.length} dari ${d.riwayat.length} tindakan`;
+  $("semua").hidden=aktif||cocok.length<=BATAS;$("semua").textContent=semua?"Tampilkan lebih sedikit":`Tampilkan semua (${cocok.length})`;
+  isi("riwayat",[tampil,blokirAkhir],()=>tampil.length?tampil.map(r=>el("tr",(r.tindakan==="blokir_sementara"?"blokir":"")+(lama&&!lama.has(id(r))?" baru":""),el("td","jam",jam(r.waktu)),el("td","",ipSel(r.ip,d.bersama)),el("td","",r.tindakan==="ditutup"?"Dinilai normal":namaTindakan(r.tindakan)),el("td","",OLEH[r.oleh]||r.oleh),el("td","satu",ringkas(r)||"—"),
+    el("td","",el("div","aksi",tDetail(id(r),()=>detail(r.ip,r.waktu,r)),blokirAkhir[r.ip]===id(r)?tCabut(r.ip,id(r)):null)))):[barisKosong(6,aktif?"Tidak ada yang cocok dengan filter.":"Belum ada tindakan hari ini.")]);
+  dikenal=new Set(d.riwayat.map(id))}
+
+function gambar(d){
+  D=d;$("n1").textContent=d.hari_ini.alert;$("n2").textContent=d.blokir.length;$("n3").textContent=d.antrean.length;$("c-antrean").textContent=d.antrean.length;$("c-blokir").textContent=d.blokir.length;$("c-skor").textContent=`${d.skor.length} IP aktif`;$("n4").textContent=d.hari_ini.granite;
+  document.title=(d.antrean.length?`(${d.antrean.length}) `:"")+"Meja analis";
+  const segar=d.umur_data!=null&&d.umur_data<30;
+  $("hidup").className="hidup"+(segar?"":" putus");$("hidup").lastChild.textContent=segar?`Langsung, diperbarui ${jam(d.waktu)}`:"Belum ada trafik baru dari lab";
+  isi("antrean",d.antrean,()=>d.antrean.length?d.antrean.map(a=>{const r=d.riwayat.find(r=>r.ip===a.ip&&(r.oleh==="granite"||ALERT(r)));
+    return el("div","kasus",el("div","",ipSel(a.ip,d.bersama),` skor ${angka(a.skor)}, ${dugaan(a.jenis,a.mitre)}`,el("p","",rapi(a.alasan)+"."),el("p","",a.llm?el("b","","Granite: "):null,a.llm?(r&&r.oleh==="granite"?ringkas(r)+". Diserahkan ke manusia.":"Diserahkan ke manusia."):"Granite sedang menilai.")),
+      el("div","aksi",r?tDetail("q"+a.ip,()=>detail(a.ip,r.waktu,r)):null,tombol("Blokir","kecil blok","s"+a.ip,b=>putuskan(a.ip,"setuju",b)),tombol("Abaikan","kecil","t"+a.ip,b=>putuskan(a.ip,"tolak",b))))}):[sepi("cek","Tidak ada kasus yang menunggu keputusan.")]);
+  isi("blokir",d.blokir,()=>d.blokir.length?d.blokir.map(b=>el("div","kasus",el("div","",ipSel(b.ip,d.bersama),el("p","",`Akses diputus, sisa ${b.sisa} detik`)),el("div","aksi",tCabut(b.ip,"p"+b.ip)))):[sepi("perisai","Tidak ada IP yang sedang diblokir.")]);
+  isi("skor",[d.skor,d.blokir.map(b=>b.ip)],()=>d.skor.length?d.skor.map(s=>{const t=tingkat(s.skor),i=el("i",t),n=s.skor<.5;i.style.width=Math.round(s.skor*100)+"%";const normal=()=>el("span","normal","Normal");
+    return el("tr","",el("td","jam",jam(s.waktu)),el("td","",ipSel(s.ip,d.bersama)),el("td","ip",el("span","batang",i),el("span","nilai tebal "+t,angka(s.skor))),el("td","",n?normal():dugaan(s.jenis,s.mitre)),
+      el("td","satu",n?normal():s.alasan.slice(0,1).map(a=>`${a.pengaruh<0?"−":"+"}${angka(Math.abs(a.pengaruh))} ${a.arti}`).join("")),
+      el("td","",el("div","aksi",tDetail("i"+s.ip,()=>detail(s.ip,s.waktu,{skor:s.skor,jenis:s.jenis,mitre:s.mitre})),diblokir(s.ip)?tCabut(s.ip,"i"+s.ip):bolehBlokir(s.ip)?tBlokir(s.ip,"i"+s.ip):null)))}):[barisKosong(6,"Belum ada.")]);
+  gambarRiwayat();
+  isi("laporan",d.laporan,()=>d.laporan.length?d.laporan.map(n=>el("li","",tautan(n))):[kosong("Belum ada.")]);
+  if(!$("tgl").value)$("tgl").value=d.tanggal}
+
+function kePanel(id){const p=$(id);p.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"});p.focus({preventScroll:true});p.classList.remove("sorot");void p.offsetWidth;p.classList.add("sorot");setTimeout(()=>p.classList.remove("sorot"),1800)}
+function saring(ip,oleh,tin){$("f-ip").value=ip;$("f-oleh").value=oleh;$("f-tindakan").value=tin;if(D)gambarRiwayat()}
+$("k1").onclick=()=>D&&daftarAlert();$("k2").onclick=()=>kePanel("p-blokir");$("k3").onclick=()=>kePanel("p-antrean");$("k4").onclick=()=>{saring("","granite","");kePanel("p-riwayat");$("p-riwayat").scrollIntoView({block:"start"})};
+for(const i of["f-ip","f-oleh","f-tindakan"])$(i).oninput=()=>D&&gambarRiwayat();
+$("f-hapus").onclick=()=>{saring("","","");$("f-ip").focus()};$("semua").onclick=()=>{semua=!semua;gambarRiwayat()};
+// Tabel tidak digambar ulang selagi mouse ditekan, supaya klik tidak meleset.
+addEventListener("pointerdown",()=>ditekan=true);for(const n of["pointerup","pointercancel","blur"])addEventListener(n,()=>setTimeout(()=>ditekan=false));
+function tautan(n){const a=el("a","",n==="bulanan-demo"?"Bulanan (demo)":"Harian "+n.slice(7));a.href="/laporan/"+n;a.target="_blank";return a}
+async function ambil(){if(sibuk)return;sibuk=true;
+  try{const r=await fetch("/data",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!ditekan)gambar(d)}
+  catch(e){console.warn(e);$("hidup").className="hidup putus";$("hidup").lastChild.textContent="Terputus dari layanan"}
+  sibuk=false}
+async function laporan(b,jenis){b.disabled=true;pesan("Membuat laporan. Granite sedang menulis catatannya.");
+  const j=await kirim("/laporan",{jenis,tanggal:$("tgl").value});b.disabled=false;if(j){pesan("Laporan selesai: ",tautan(j.nama));ambil()}}
+$("harian").onclick=e=>laporan(e.target,"harian");
+const info=$("info-skor");function bukaInfo(b){info.parentElement.classList.toggle("buka",b);info.setAttribute("aria-expanded",b)}
+info.onclick=()=>bukaInfo(info.getAttribute("aria-expanded")!=="true");
+document.addEventListener("click",e=>{if(!info.parentElement.contains(e.target))bukaInfo(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")bukaInfo(false)});
+ambil();setInterval(ambil,2000);
+</script>
+</html>

@@ -22,7 +22,8 @@ from llm.putar import LAB
 ALAMAT = os.environ.get("OLLAMA", "http://127.0.0.1:11434") + "/api/chat"
 WIB = timezone(timedelta(hours=7))
 BULAN = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()
-JENIS = {"port_scan": "Mencari celah di server", "brute_web": "Menebak password portal", "brute_ssh": "Menebak password server admin"}
+JENIS = {"port_scan": "Mencari celah di server", "brute_web": "Menebak password portal", "brute_ssh": "Menebak password server admin",
+         "manual": "Diblokir manual oleh petugas"}
 BLOKIR, TUTUP, TANYA = "blokir_sementara", "ditutup", "tanya_analis"
 
 
@@ -106,7 +107,10 @@ def harian(hari: date):
     kej = baca(hari)
     tingkat, kalimat = bahaya(kej)
     baris = "".join(f"<tr><td>{k['mulai']:%H.%M}</td><td>{JENIS[k['jenis']]}</td><td>{k['ip']}</td><td>{status(k)}{f' ({k['blokir']} kali)' if k['blokir'] > 1 else ''}</td></tr>" for k in kej)
-    teks, buang = catatan_granite(kej) if kej else ("", "")
+    try:
+        teks, buang = catatan_granite(kej) if kej else ("", "Tidak ada kejadian, jadi Granite tidak menulis catatan.")
+    except OSError:  # laporan tetap dibuat karena angkanya tidak bergantung pada Granite
+        teks, buang = "", "Granite tidak bisa dihubungi, jadi laporan ini tanpa catatannya."
     lampiran = (f"<p><b>Catatan untuk staf IT (ditulis Granite, bahasa Inggris):</b> {html.escape(teks)}</p>" if teks else f"<p>{html.escape(buang)}</p>") + \
         "<p>Angka, daftar kejadian, dan tingkat bahaya dihitung program dari catatan audit. Kejadian yang ditahan belum tentu serangan sungguhan. Sumber: lab simulasi, bukan jaringan kampus sebenarnya.</p>"
     angka = [("kejadian", len(kej)), ("ditahan", sum(bool(k["blokir"]) for k in kej)), ("dinilai normal", sum(status(k) == "Dinilai normal" for k in kej)),

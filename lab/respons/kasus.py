@@ -23,12 +23,14 @@ def ekor(jalur: Path):
 
 def susun(ip: str, jenis: str, skor: float, waktu: datetime, bersama: bool) -> dict | None:
     t, fitur, login = waktu.timestamp(), None, []
+    reset = DATA / "respons/reset.json"  # demo di-reset: login sebelum saat itu tidak ikut dinilai
+    awal = max(t - 600, json.loads(reset.read_text()).get(ip, 0) if reset.exists() else 0)
     for b in ekor(DATA / "olahan/fitur.jsonl"):
         if b["ip"] == ip and datetime.fromisoformat(b["waktu"]).timestamp() <= t:
             fitur = b["fitur"]
     for layanan, berkas in (("web", "portal"), ("ssh", "ssh")):
         for b in ekor(DATA / f"layanan/{berkas}.jsonl"):
-            if b["jenis"] == "login" and b["ip"] == ip and t - 600 < datetime.fromisoformat(b["waktu"]).timestamp() <= t:
+            if b["jenis"] == "login" and b["ip"] == ip and awal < datetime.fromisoformat(b["waktu"]).timestamp() <= t:
                 login.append({**b, "layanan": layanan})
     login.sort(key=lambda b: b["waktu"])
     return fitur and {"jenis": jenis, "skor": skor, "bersama": bersama, "fitur": fitur, "login": login}

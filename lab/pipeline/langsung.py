@@ -40,6 +40,14 @@ def ringkas(skor: dict) -> str:
     return "Alasan: " + ", ".join(f"{a['arti']} {a['nilai']:g}" for a in skor["alasan"])
 
 
+def batas_reset() -> dict[str, float]:
+    """IP penyerang demo dan saat demo di-reset. Trafiknya sebelum saat itu tidak dihitung lagi."""
+    try:
+        return json.loads((DATA / "respons/reset.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
 def tulis(jalur: Path, baris: list[dict]) -> None:
     with jalur.open("a", encoding="utf-8") as f:
         f.writelines(json.dumps(b, ensure_ascii=False) + "\n" for b in baris)
@@ -66,13 +74,13 @@ def main():
     kunci, hitung = kunci_samaran(), Penghitung()
     keluar = DATA / "olahan" / "fitur.jsonl"
     keluar.parent.mkdir(parents=True, exist_ok=True)
-    berikutnya, rusak = time.time() + LANGKAH, 0
+    berikutnya, rusak, reset = time.time() + LANGKAH, 0, batas_reset()
     print("pipeline siap", flush=True)
     for baris in ikuti(DATA / "suricata" / "eve.json"):
         if baris:
             try:
                 flow = baca_flow(json.loads(baris), SERVER)
-                if flow:
+                if flow and flow.mulai >= reset.get(flow.ip, 0):
                     hitung.tambah(flow)
             except (ValueError, KeyError) as e:
                 rusak += 1
@@ -81,6 +89,13 @@ def main():
             time.sleep(0.5)
         kini = time.time()
         if kini >= berikutnya:
+            if (baru := batas_reset()) != reset:
+                reset = baru
+                for ip, sejak in reset.items():
+                    lama = hitung.per_ip.pop(ip, ())
+                    for flow in lama:
+                        if flow.mulai >= sejak:
+                            hitung.tambah(flow)
             waktu = datetime.fromtimestamp(kini, timezone.utc).isoformat()
             baris = [{"waktu": waktu, "ip": ip, "ip_samaran": samarkan(ip, kunci), "fitur": fitur}
                      for ip, fitur, _ in hitung.ambil(kini)]

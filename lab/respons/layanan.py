@@ -5,31 +5,33 @@ Kasus abu-abu masuk antrean dulu, lalu dinilai Granite. Kalau Granite tidak bisa
 Halaman analis hanya dibuka di 127.0.0.1. Semua keputusan dicatat di data/respons/audit.jsonl.
 """
 import hmac
-import html
 import json
 import os
 import queue
+import re
 import secrets
 import threading
 import time
 from collections import deque
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Form, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from llm import penasihat
-from respons.kasus import susun
-from respons.keputusan import BLOKIR, CATAT, TANYA, ip_sah, putuskan
+from llm import laporan, penasihat
+from respons.kasus import ekor as baca_ekor, susun
+from respons.keputusan import BLOKIR, CATAT, TANYA, ip_sah, putuskan, tolak_manual
 
 DATA = Path("/data/respons")
 DATA.mkdir(parents=True, exist_ok=True)
 KEBIJAKAN = json.loads((Path(__file__).parent / "kebijakan.json").read_text(encoding="utf-8"))
 TOKEN = Path(os.environ["BERKAS_TOKEN"]).read_text().strip()
 TOKEN_HALAMAN = secrets.token_urlsafe(24)  # menolak formulir yang dikirim dari situs lain
+LAPORAN = laporan.LAB / "laporan"
+NAMA_LAPORAN = re.compile(r"harian-\d{4}-\d\d-\d\d|bulanan-demo")
 HOST = {"127.0.0.1:8090", "localhost:8090", "respons:8090"}
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -170,10 +172,14 @@ if os.environ.get("OLLAMA"):
     threading.Thread(target=pekerja_llm, daemon=True).start()
 
 
-@app.post("/putuskan")
-def keputusan_analis(ip: str = Form(), aksi: Literal["setuju", "tolak", "lepas"] = Form(), token: str = Form()):
+def cek_token(token: str) -> None:
     if not hmac.compare_digest(token.encode(), TOKEN_HALAMAN.encode()):
-        raise HTTPException(403, "Muat ulang halaman")
+        raise HTTPException(403, "Muat ulang halaman ini.")
+
+
+@app.post("/putuskan")
+def keputusan_analis(ip: str = Form(), aksi: Literal["setuju", "tolak", "lepas", "blokir"] = Form(), token: str = Form()):
+    cek_token(token)
     kini = time.time()
     with kunci:
         rapikan(kini)
@@ -184,6 +190,15 @@ def keputusan_analis(ip: str = Form(), aksi: Literal["setuju", "tolak", "lepas"]
             simpan()
             abaikan[ip] = kini + KEBIJAKAN["jeda_setelah_ditolak_detik"]
             catat(ip=ip, tindakan="blokir_dilepas", oleh="analis")
+        elif aksi == "blokir":
+            if larangan := tolak_manual(ip, KEBIJAKAN):
+                raise HTTPException(400, larangan)
+            if ip in blokir:
+                raise HTTPException(409, "IP ini sudah diblokir.")
+            data = antrean.pop(ip, None)
+            pasang_blokir(ip, kini)
+            catat(ip=ip, tindakan=BLOKIR, oleh="analis", alasan="Diblokir manual dari meja analis", jenis=data["jenis"] if data else "manual",
+                  **({"skor": data["skor"]} if data else {}))
         else:
             data = antrean.pop(ip, None)
             if not data or not ip_sah(ip, KEBIJAKAN):
@@ -194,41 +209,90 @@ def keputusan_analis(ip: str = Form(), aksi: Literal["setuju", "tolak", "lepas"]
                 abaikan[ip] = kini + KEBIJAKAN["jeda_setelah_ditolak_detik"]
             catat(ip=ip, tindakan=BLOKIR if aksi == "setuju" else "ditolak", oleh="analis", skor=data["skor"],
                   jenis=data["jenis"], detik_menunggu=round(kini - data["sejak"], 1))
-    return RedirectResponse("/", 303)
+    return {"ok": True}
 
 
-GAYA = """body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:32px auto;padding:0 20px;color:#1c2430;background:#f6f7f9}
-h1{font-size:24px;margin:0}h2{font-size:18px;margin:32px 0 8px}p{margin:4px 0;color:#4b5666}
-.k{background:#fff;border:1px solid #dde1e7;border-radius:8px;padding:14px 16px;margin:8px 0;display:flex;gap:16px;align-items:center;justify-content:space-between}
-.k>:last-child{white-space:nowrap}b.i{font-size:17px}form{display:inline}button{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid #b9c1cc;background:#fff;cursor:pointer}
-button.m{background:#a4262c;border-color:#a4262c;color:#fff}button:focus-visible{outline:3px solid #2b6cb0;outline-offset:2px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dde1e7}td,th{text-align:left;padding:7px 10px;border-top:1px solid #edf0f3;font-size:14px}"""
-NAMA = {CATAT: "Dicatat", TANYA: "Menunggu analis", BLOKIR: "Diblokir sementara", "ditolak": "Ditolak",
-        "blokir_dilepas": "Blokir dilepas", "blokir_berakhir": "Blokir berakhir",
-        "ditutup": "Alert ditutup", "diteruskan": "Diteruskan ke manusia", "granite_gagal": "Granite tidak menjawab"}
+def ekor(berkas: Path, bita: int) -> list[dict]:
+    """Baris JSON terakhir. Baris yang terpotong atau baru setengah ditulis dilewati."""
+    if not berkas.exists():
+        return []
+    with berkas.open("rb") as f:
+        f.seek(max(0, berkas.stat().st_size - bita))
+        baris = f.read().decode("utf-8", "ignore").splitlines()
+    hasil = []
+    for b in baris:
+        try:
+            hasil.append(json.loads(b))
+        except ValueError:
+            pass
+    return [b for b in hasil if isinstance(b, dict)]
+
+
+def detik(b: dict) -> float:
+    return datetime.fromisoformat(b["waktu"]).timestamp()
+
+
+KOLOM_RIWAYAT = ("waktu", "ip", "tindakan", "oleh", "alasan", "skor", "jenis", "mitre", "fakta", "jawaban_model", "diubah_pagar")
+
+
+@app.get("/detail")
+def detail_ip(ip: str, sampai: datetime, skor: float | None = None):
+    """Skor beserta alasan SHAP dan log layanan satu IP, dalam 10 menit sebelum waktu yang diminta."""
+    if not ip_sah(ip, KEBIJAKAN) or sampai.tzinfo is None:
+        raise HTTPException(400, "Permintaan tidak dikenal")
+    t = sampai.timestamp()
+    nilai = [b for b in baca_ekor(DATA.parent / "olahan/skor.jsonl") if b["ip"] == ip and t - 600 < detik(b) <= t]
+    cocok = [b for b in nilai if skor is not None and abs(b["skor"] - skor) < 1e-4] or nilai
+    log = [{**b, "layanan": nama} for nama, berkas in (("Web", "portal"), ("SSH", "ssh"))
+           for b in baca_ekor(DATA.parent / f"layanan/{berkas}.jsonl") if b.get("ip") == ip and t - 600 < detik(b) <= t]
+    log.sort(key=detik)
+    return {"skor": {k: cocok[-1][k] for k in ("waktu", "skor", "jenis", "mitre", "alasan")} if cocok else None,
+            "jumlah_log": len(log), "log": log[:-13:-1]}
+
+
+@app.get("/data")
+def data_halaman():
+    kini = time.time()
+    with kunci:
+        rapikan(kini)
+        tunggu = [{"ip": ip, **{k: d.get(k) for k in ("skor", "jenis", "mitre", "alasan", "llm")}} for ip, d in antrean.items()]
+        aktif = [{"ip": ip, "sisa": int(s - kini)} for ip, s in blokir.items()]
+    audit = ekor(DATA / "audit.jsonl", 1 << 20)
+    hari = datetime.now(laporan.WIB).date()
+    kini_hari = [b for b in audit if datetime.fromisoformat(b["waktu"]).astimezone(laporan.WIB).date() == hari]
+    puncak: dict[str, dict] = {}
+    skor = ekor(DATA.parent / "olahan/skor.jsonl", 1 << 17)
+    for b in skor:
+        if detik(b) >= kini - 60 and b["skor"] >= puncak.get(b["ip"], {"skor": -1})["skor"]:
+            puncak[b["ip"]] = {k: b[k] for k in ("waktu", "ip", "skor", "jenis", "mitre", "alasan")}
+    return {"waktu": datetime.now(timezone.utc).isoformat(), "tanggal": str(hari), "umur_data": round(kini - detik(skor[-1])) if skor else None,
+            "bersama": KEBIJAKAN["ip_bersama"], "kebal": KEBIJAKAN["daftar_putih"], "antrean": tunggu, "blokir": aktif,
+            "hari_ini": {"alert": sum(b["oleh"] == "sistem" and b["tindakan"] in (TANYA, BLOKIR) for b in kini_hari),
+                         "granite": sum(b["oleh"] == "granite" for b in kini_hari)},
+            "skor": sorted(puncak.values(), key=lambda b: -b["skor"]),
+            "riwayat": [{k: b[k] for k in KOLOM_RIWAYAT if k in b} for b in reversed(kini_hari)],
+            "laporan": sorted((f.stem for f in LAPORAN.glob("*.html") if NAMA_LAPORAN.fullmatch(f.stem)), reverse=True)}
+
+
+@app.post("/laporan")
+def buat_laporan(jenis: Literal["harian", "bulanan"] = Form(), tanggal: date = Form(), token: str = Form()):
+    cek_token(token)
+    if jenis == "harian" and tanggal > datetime.now(laporan.WIB).date():
+        raise HTTPException(400, "Tanggalnya belum lewat.")
+    return {"nama": (laporan.harian(tanggal) if jenis == "harian" else laporan.bulanan_demo()).stem}
+
+
+@app.get("/laporan/{nama}")
+def buka_laporan(nama: str):
+    berkas = LAPORAN / f"{nama}.html"
+    if not NAMA_LAPORAN.fullmatch(nama) or not berkas.is_file():
+        raise HTTPException(404, "Laporan tidak ada")
+    return HTMLResponse(berkas.read_text(encoding="utf-8"), headers={"Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"})
 
 
 @app.get("/", response_class=HTMLResponse)
 def halaman():
-    e = lambda t: html.escape(str(t))
-    kini = time.time()
-
-    def tombol(ip, aksi, teks, kelas=""):
-        return (f'<form method="post" action="/putuskan"><input type="hidden" name="token" value="{TOKEN_HALAMAN}">'
-                f'<input type="hidden" name="ip" value="{e(ip)}"><button class="{kelas}" name="aksi" value="{aksi}">{teks}</button></form>')
-
-    with kunci:
-        rapikan(kini)
-        tanya = "".join(f'<div class="k"><div><b class="i">{e(ip)}</b> &nbsp;skor {d["skor"]:.2f}, {e(d["jenis"])} {e(", ".join(d["mitre"]))}'
-                        f'<p>{e(d["alasan"])}. {e(d["penjelasan"])}</p>{"<p><b>Granite:</b> " + e(d["llm"]) + "</p>" if d.get("llm") else ""}</div><div>{tombol(ip, "setuju", "Blokir", "m")} {tombol(ip, "tolak", "Abaikan")}</div></div>'
-                        for ip, d in antrean.items()) or "<p>Tidak ada.</p>"
-        aktif = "".join(f'<div class="k"><div><b class="i">{e(ip)}</b> &nbsp;sisa {int(s - kini)} detik</div>{tombol(ip, "lepas", "Lepas sekarang")}</div>'
-                        for ip, s in blokir.items()) or "<p>Tidak ada.</p>"
-    audit = DATA / "audit.jsonl"
-    baris = [json.loads(b) for b in audit.read_text(encoding="utf-8").splitlines()[-12:]] if audit.exists() else []
-    riwayat = "".join(f"<tr><td>{e(b['waktu'][11:19])}</td><td>{e(b['ip'])}</td><td>{e(NAMA.get(b['tindakan'], b['tindakan']))}</td><td>{e(b['oleh'])}</td><td>{e(b.get('alasan', ''))}</td></tr>"
-                      for b in reversed(baris))
-    return f"""<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="5">
-<title>Meja analis</title><style>{GAYA}</style><h1>Meja analis</h1><p>Lab kampus tiruan. Halaman diperbarui tiap 5 detik.</p>
-<h2>Menunggu keputusan</h2>{tanya}<h2>Sedang diblokir</h2>{aktif}
-<h2>Riwayat</h2><table><tr><th>Jam (UTC)</th><th>IP</th><th>Tindakan</th><th>Oleh</th><th>Alasan</th></tr>{riwayat}</table></html>"""
+    sekali = secrets.token_urlsafe(12)
+    isi = (Path(__file__).parent / "meja.html").read_text(encoding="utf-8").replace("@TOKEN@", TOKEN_HALAMAN).replace("@NONCE@", sekali)
+    return HTMLResponse(isi, headers={"Cache-Control": "no-store", "Content-Security-Policy": f"default-src 'none'; script-src 'nonce-{sekali}'; "
+                                      "style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'"})

@@ -23,7 +23,7 @@ Berisi lima lapisan yang tersambung:
 | `wifi` | 172.30.0.50 | 12 mahasiswa di balik satu IP |
 | `rumah` | 172.30.0.60 | 1 mahasiswa dari rumah |
 | `staf` | 172.30.0.40 | Staf yang memakai web dan SSH |
-| `penyerang` | 172.30.0.66 | Diam sampai diperintah |
+| `penyerang`, `penyerang2`, `penyerang3` | 172.30.0.66, .67, .68 | Diam sampai diperintah. Pengujian di paper hanya memakai yang pertama |
 
 Jaringan kampus tiruan terisolasi: tidak ada jalur ke internet dan tidak bisa menjangkau AI, Wazuh, atau layanan respons. Hanya dua halaman yang dibuka, dan hanya untuk laptop ini (127.0.0.1). Semua akun fiktif. Skrip serangan hanya bisa mengarah ke 172.30.0.10.
 
@@ -118,7 +118,7 @@ python -m llm.laporan harian 2026-12-24
 python -m llm.laporan bulanan --demo
 ```
 
-Hasilnya HTML dan PDF di folder `laporan`. Daftar kejadian, angka, tingkat bahaya, dan saran dihitung kode dari `data/respons/audit.jsonl`. Granite hanya menerima angka dan menulis catatan singkat untuk staf TI, jadi teks log tidak bisa mengubah isi laporan. Laporan bulanan memakai data buatan dan ditandai demo.
+Hasilnya HTML di folder `laporan`, dan laporan harian bisa juga dibuat dari tombol di meja analis. Daftar kejadian, angka, tingkat bahaya, dan saran dihitung kode dari `data/respons/audit.jsonl`. Granite hanya menerima angka dan menulis catatan singkat untuk staf TI, jadi teks log tidak bisa mengubah isi laporan. Laporan bulanan memakai data buatan dan ditandai demo.
 
 | Perintah | Isi | Hasil |
 |---|---|---|

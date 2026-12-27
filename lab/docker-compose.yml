@@ -84,12 +84,23 @@ services:
     depends_on: {portal: {condition: service_healthy}}
 
   # Diam sampai diperintah
-  penyerang:
+  penyerang: &penyerang
     <<: *lab
     command: sleep infinity
     environment: {IP_SAYA: 172.30.0.66}
     networks: {kampus: {ipv4_address: 172.30.0.66}}
     depends_on: {portal: {condition: service_healthy}}
+
+  # Alamat lain untuk demo, supaya serangan berikutnya tidak menunggu blokir sebelumnya selesai
+  penyerang2:
+    <<: *penyerang
+    environment: {IP_SAYA: 172.30.0.67}
+    networks: {kampus: {ipv4_address: 172.30.0.67}}
+
+  penyerang3:
+    <<: *penyerang
+    environment: {IP_SAYA: 172.30.0.68}
+    networks: {kampus: {ipv4_address: 172.30.0.68}}
 
   # Lapisan 4: SIEM. Memakai akun bawaan Wazuh, jadi hanya dibuka di 127.0.0.1
   wazuh.manager:
@@ -173,7 +184,7 @@ services:
     networks: [siem, pengelola]
     ports: ["127.0.0.1:8090:8090"]
     environment: {BERKAS_TOKEN: /run/token, OLLAMA: "http://host.docker.internal:11434"}
-    volumes: ["./data:/data", "./rahasia/token:/run/token:ro"]
+    volumes: ["./data:/data", "./data/respons:/app/data/respons:ro", "./laporan:/app/laporan", "./rahasia/token:/run/token:ro"]
 
   # Memasang blokir di firewall server tiruan saja
   penegak:

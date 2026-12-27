@@ -6,7 +6,7 @@ Tugas 4 mata kuliah Cyber Security, Pascasarjana Informatika, Universitas Amikom
 
 **Judul paper:** Perancangan Pipeline Deteksi dan Respons Intrusi End-to-End dengan XAI dan LLM Lokal IBM Granite 4.2-3B sebagai Pengambil Keputusan, Pendukung Pertahanan, dan Pembuat Laporan serta Uji Ketahanan Prompt Injection pada Simulasi Lingkungan Kampus
 
-[Baca paper (PDF)](paper/paper-tugas4.pdf) | [Lihat bukti pengujian](bukti/README.md) | [Panduan teknis lengkap](lab/README.md)
+[Tonton video demo](https://youtu.be/7kFp149Ku1s) | [Baca paper (PDF)](paper/paper-tugas4.pdf) | [Lihat bukti pengujian](bukti/README.md) | [Panduan teknis lengkap](lab/README.md)
 
 ## Tentang tugas ini
 
@@ -101,6 +101,24 @@ docker compose up -d --build
 
 Peringatan sertifikat di dasbor Wazuh itu wajar. Akun bawaannya `admin` dengan password `SecretPassword`. Kedua halaman hanya bisa dibuka dari laptop itu sendiri, jadi jangan buka port-nya ke jaringan lain.
 
+### Cara cepat di Windows
+
+Setelah `python siapkan.py` dijalankan sekali, lab bisa dipakai lewat file di folder `demo` dengan klik dua kali. File serangan boleh dijalankan dalam urutan apa saja.
+
+| File | Guna |
+|---|---|
+| `nyalakan-lab.bat` | Menyalakan lab, menunggu siap, lalu membuka meja analis |
+| `serangan-password-ssh.bat` | Menebak password SSH |
+| `serangan-password-web.bat` | Menebak password portal |
+| `serangan-port-scan.bat` | Memeriksa port server |
+| `serangan-dari-wifi.bat` | Serangan dari alamat Wi-Fi bersama |
+| `hasil-uji-injeksi.bat` | Menampilkan hasil uji prompt injection |
+| `kosongkan-dashboard.bat` | Reset semuanya: blokir, dashboard, dan alert Wazuh 24 jam terakhir. Data lama diarsipkan |
+| `ulang-demo.bat` | Melepas blokir saja, riwayat tetap ada |
+| `matikan-lab.bat` | Mematikan lab tanpa menghapus data |
+
+Meja analis memperbarui datanya sendiri tiap 2 detik, jadi tidak perlu dimuat ulang. Tombol laporan juga ada di sana.
+
 ### Mencoba serangan
 
 Jalankan dari folder `lab`. Skrip hanya bisa mengarah ke server tiruan.
@@ -122,7 +140,7 @@ python -m llm.laporan harian 2026-12-25
 python -m llm.laporan bulanan --demo
 ```
 
-Hasilnya masuk ke `lab/laporan`. Laporan bulanan memakai data buatan dan hanya demo.
+Laporan harian juga bisa dibuat dari tombol di meja analis. Hasilnya masuk ke `lab/laporan`. Laporan bulanan memakai data buatan dan hanya demo.
 
 ### Aturan tindakan
 
@@ -145,6 +163,8 @@ Data tetap tersimpan. Nyalakan lagi dengan `docker compose up -d`.
 | Folder | Isi |
 |---|---|
 | `lab/` | Kode sistem, skrip uji, model, dan hasil pengujian |
+| `demo/` | File .bat untuk menyalakan lab dan mencoba serangan |
+| `video/` | Slide presentasi dan langkah demo |
 | `bukti/` | 44 screenshot tiap tahap beserta keterangannya |
 | `paper/` | Paper dalam Word dan PDF, beserta gambarnya |
 
